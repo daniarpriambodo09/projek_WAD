@@ -23,20 +23,20 @@ if (typeof window !== "undefined") {
   })
 }
 
-// Warna berdasarkan cluster (bisa berbeda per halaman, tapi kita simpan di sini untuk sementara)
+// Warna berdasarkan cluster dengan palet Civic Emerald + Sky + Indigo yang harmonis
 export const CLUSTER_COLORS: Record<number, string> = {
-  0: "#CD2C58",
-  1: "#FFC400",
-  2: "#4ecdc4",
-  3: "#59AC77",
-  4: "#9B5DE0",
-  5: "#4E56C0",
+  0: "#059669",
+  1: "#0284C7",
+  2: "#4F46E5",
+  3: "#D97706",
+  4: "#E11D48",
+  5: "#0D9488",
 }
 
 const getClusterColor = (cluster: number | undefined): string => {
   return cluster !== undefined && CLUSTER_COLORS[cluster]
     ? CLUSTER_COLORS[cluster]
-    : "#888888"
+    : "#64748B"
 }
 
 const createCustomIcon = (color: string) => {
@@ -45,24 +45,21 @@ const createCustomIcon = (color: string) => {
     html: `
       <div style="
         background-color: ${color};
-        width: 28px;
-        height: 28px;
+        width: 22px;
+        height: 22px;
         border-radius: 50%;
-        border: 2px solid white;
-        box-shadow: 0 0 6px rgba(0,0,0,0.3);
+        border: 2.5px solid #ffffff;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 14px;
-        color: white;
-        font-weight: bold;
         cursor: pointer;
       ">
-        •
+        <span style="width:6px;height:6px;border-radius:50%;background:#ffffff;opacity:0.9;"></span>
       </div>
     `,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
+    iconSize: [22, 22],
+    iconAnchor: [11, 11],
   })
 }
 
@@ -150,25 +147,27 @@ export default function MapComponent({
         ))}
       </MapContainer>
 
-      {/* LEGEND — bisa juga dipindah ke luar jika perlu */}
+      {/* LEGEND */}
       {uniqueClusters.length > 0 && (
         <div
-          className="absolute top-3 left-3 bg-[rgba(15,35,30,0.9)] p-3 rounded-xl shadow-lg z-[998] max-w-[260px] border border-[rgba(34,211,238,0.3)]"
-          style={{ fontSize: '13px', lineHeight: '1.6' }}
+          className="absolute top-3 left-3 z-[998] max-w-[260px] rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lg backdrop-blur-md"
+          style={{ fontSize: "12px", lineHeight: "1.5" }}
         >
-          <div className="font-bold mb-2 text-[#d4f4e8]">Kluster</div>
+          <div className="mb-2 text-xs font-bold tracking-wider text-slate-500 uppercase">
+            Kluster Tipologi
+          </div>
           <div className="space-y-1.5">
             {uniqueClusters
               .sort((a, b) => a.cluster - b.cluster)
               .map(({ cluster, label }) => {
-                const color = CLUSTER_COLORS[cluster] || "#888"
+                const color = CLUSTER_COLORS[cluster] || "#64748B"
                 return (
-                  <div key={cluster} className="flex items-center gap-2.5">
+                  <div key={cluster} className="flex items-center gap-2">
                     <div
-                      className="w-5 h-5 rounded-full border border-[rgba(255,255,255,0.2)]"
+                      className="h-3.5 w-3.5 shrink-0 rounded-full border border-white shadow-sm"
                       style={{ backgroundColor: color }}
                     ></div>
-                    <span className="text-[#a8dcc8]">{label}</span>
+                    <span className="font-medium text-slate-700">{label}</span>
                   </div>
                 )
               })}

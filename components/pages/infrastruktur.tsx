@@ -135,23 +135,19 @@ const renderCustomLabel = (props: any) => {
     <text
       x={x}
       y={y}
-      fill="#ffffff"
+      fill="#0f172a"
       textAnchor={anchor}
       dominantBaseline="central"
       fontSize={12}
       fontWeight="600"
-      style={{
-        textShadow: "0 0 8px rgba(0, 0, 0, 0.8), 0 2px 4px rgba(0, 0, 0, 0.6)"
-      }}
+      style={{}}
     >
       {lines.map((line: string, i: number) => (
         <tspan key={i} x={x} dy={i === 0 ? 0 : "1em"}>
           {line}
         </tspan>
       ))}
-      <tspan x={x} dy="1em" fontWeight="bold" fill="#22d3ee" style={{
-        textShadow: "0 0 12px rgba(34, 211, 238, 0.8), 0 0 20px rgba(34, 211, 238, 0.5)"
-      }}>
+      <tspan x={x} dy="1em" fontWeight="bold" fill="#059669" style={{}}>
         {`${(percent * 100).toFixed(0)}%`}
       </tspan>
     </text>
@@ -163,30 +159,28 @@ const MapComponent = dynamic(() => import("./MapComponent"), {
     <div 
       className="h-56 sm:h-80 md:h-96 rounded-lg flex items-center justify-center"
       style={{
-        background: "rgba(10, 31, 26, 0.9)",
-        border: "2px solid rgba(34, 211, 238, 0.4)",
-        boxShadow: "0 0 30px rgba(16, 185, 129, 0.3), inset 0 0 40px rgba(34, 211, 238, 0.1)",
+        background: "#ffffff",
+        border: "1px solid #e2e8f0",
+        boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
       }}
     >
       <div className="flex flex-col items-center gap-3">
         <div 
           className="animate-spin rounded-full h-12 w-12"
           style={{
-            border: "4px solid rgba(34, 211, 238, 0.3)",
-            borderTopColor: "#22d3ee",
-            boxShadow: "0 0 20px rgba(34, 211, 238, 0.5)",
+            border: "3px solid #e2e8f0",
+            borderTopColor: "#059669",
+            boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
           }}
         ></div>
         <p className="text-base font-semibold" style={{ 
-          color: "#ffffff",
-          textShadow: "0 0 10px rgba(34, 211, 238, 0.8)"
-        }}>Memuat peta...</p>
+          color: "#0f172a",}}>Memuat peta...</p>
       </div>
     </div>
   ),
 })
 // Warna chart dengan kontras tinggi
-const COLORS = ["#10b981", "#14b8a6", "#22d3ee", "#34d399", "#06b6d4", "#7dd3fc"]
+const COLORS = ["#059669", "#0284C7", "#4F46E5", "#D97706", "#0D9488", "#64748B"]
 const ITEMS_PER_PAGE = 10
 export default function Infrastruktur() {
   const [searchTerm, setSearchTerm] = useState("")
@@ -814,15 +808,13 @@ export default function Infrastruktur() {
           <div 
             className="animate-spin rounded-full h-16 w-16 mx-auto mb-6"
             style={{
-              border: "4px solid rgba(34, 211, 238, 0.3)",
-              borderTopColor: "#22d3ee",
-              boxShadow: "0 0 30px rgba(34, 211, 238, 0.6)",
+              border: "3px solid #e2e8f0",
+              borderTopColor: "#059669",
+              boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
             }}
           ></div>
           <p className="text-xl font-bold" style={{ 
-            color: "#ffffff",
-            textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 8px rgba(0, 0, 0, 0.8)"
-          }}>Memuat data dari server...</p>
+            color: "#0f172a",}}>Memuat data dari server...</p>
         </div>
       </div>
     )
@@ -831,12 +823,12 @@ export default function Infrastruktur() {
     <div className="min-h-screen">
       {/* STICKY HEADER - Mobile Optimized */}
       <div 
-        className="sticky top-0 z-[999] shadow-lg"
+        className="rounded-2xl shadow-sm mb-2"
         style={{
-          background: "rgba(10, 31, 26, 0.98)",
-          backdropFilter: "blur(20px)",
-          borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-          boxShadow: "0 4px 20px rgba(16, 185, 129, 0.3), 0 0 40px rgba(34, 211, 238, 0.2)",
+          background: "#ffffff",
+          
+          borderBottom: "1px solid #e2e8f0",
+          boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
         }}
       >
         <div className="px-3 sm:px-5 py-3 sm:py-4">
@@ -845,19 +837,14 @@ export default function Infrastruktur() {
               <h1 
                 className="text-lg sm:text-2xl md:text-3xl font-bold truncate"
                 style={{ 
-                  background: "linear-gradient(135deg, #22d3ee, #10b981)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  textShadow: "0 0 30px rgba(34, 211, 238, 0.5)",
+                  color: "#0f172a",
                   filter: "drop-shadow(0 2px 8px rgba(16, 185, 129, 0.6))",
                 }}
               >
                 Dashboard Infrastruktur Desa
               </h1>
               <p className="text-xs sm:text-sm mt-1 font-semibold" style={{ 
-                color: "#ffffff",
-                textShadow: "0 0 10px rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.6)"
-              }}>
+                color: "#0f172a",}}>
                 Analisis dan visualisasi data infrastruktur desa
               </p>
             </div>
@@ -865,21 +852,10 @@ export default function Infrastruktur() {
               onClick={() => setShowFilters(!showFilters)}
               className="ml-3 px-3 py-2 rounded-lg text-sm font-bold flex items-center gap-2 shrink-0 transition-all"
               style={{
-                background: "linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(16, 185, 129, 0.25))",
-                border: "2px solid rgba(34, 211, 238, 0.6)",
+                background: "#059669",
+                border: "1px solid #059669",
                 color: "#ffffff",
-                boxShadow: "0 0 20px rgba(34, 211, 238, 0.4), inset 0 0 15px rgba(16, 185, 129, 0.2)",
-                textShadow: "0 0 10px rgba(34, 211, 238, 0.8)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "linear-gradient(135deg, rgba(34, 211, 238, 0.4), rgba(16, 185, 129, 0.4))"
-                e.currentTarget.style.boxShadow = "0 0 30px rgba(34, 211, 238, 0.6), inset 0 0 20px rgba(16, 185, 129, 0.3)"
-                e.currentTarget.style.transform = "translateY(-2px)"
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(16, 185, 129, 0.25))"
-                e.currentTarget.style.boxShadow = "0 0 20px rgba(34, 211, 238, 0.4), inset 0 0 15px rgba(16, 185, 129, 0.2)"
-                e.currentTarget.style.transform = "translateY(0)"
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
               }}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -893,75 +869,69 @@ export default function Infrastruktur() {
             <div 
               className="space-y-2 sm:space-y-3 pt-3 animate-in slide-in-from-top duration-200"
               style={{
-                borderTop: "2px solid rgba(34, 211, 238, 0.4)",
+                borderTop: "1px solid #e2e8f0",
               }}
             >
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
                 <div>
                   <label className="text-xs font-bold mb-1 block" style={{ 
-                    color: "#ffffff",
-                    textShadow: "0 0 8px rgba(34, 211, 238, 0.6)"
-                  }}>Kabupaten</label>
+                    color: "#0f172a",}}>Kabupaten</label>
                   <select
                     value={selectedKab}
                     onChange={(e) => setSelectedKab(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2"
                     style={{
-                      background: "rgba(16, 185, 129, 0.15)",
-                      border: "2px solid rgba(34, 211, 238, 0.5)",
-                      color: "#ffffff",
-                      boxShadow: "0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(10, 31, 26, 0.8)",
+                      background: "#f8fafc",
+                      border: "1px solid #e2e8f0",
+                      color: "#0f172a",
+                      boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
                     }}
                   >
-                    <option value="" style={{ background: "#0a1f1a", color: "#ffffff" }}>Semua Kabupaten</option>
+                    <option value="" style={{ background: "#ffffff", color: "#0f172a" }}>Semua Kabupaten</option>
                     {[...new Set(villageData.map(d => d.NAMA_KAB))].sort().map(kab => (
-                      <option key={kab} value={kab} style={{ background: "#0a1f1a", color: "#ffffff" }}>{kab}</option>
+                      <option key={kab} value={kab} style={{ background: "#ffffff", color: "#0f172a" }}>{kab}</option>
                     ))}
                   </select>
                 </div>
                 <div>
                   <label className="text-xs font-bold mb-1 block" style={{ 
-                    color: "#ffffff",
-                    textShadow: "0 0 8px rgba(34, 211, 238, 0.6)"
-                  }}>Kecamatan</label>
+                    color: "#0f172a",}}>Kecamatan</label>
                   <select
                     value={selectedKec}
                     onChange={(e) => setSelectedKec(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{
-                      background: "rgba(16, 185, 129, 0.15)",
-                      border: "2px solid rgba(34, 211, 238, 0.5)",
-                      color: "#ffffff",
-                      boxShadow: "0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(10, 31, 26, 0.8)",
+                      background: "#f8fafc",
+                      border: "1px solid #e2e8f0",
+                      color: "#0f172a",
+                      boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
                     }}
                     disabled={!selectedKab}
                   >
-                    <option value="" style={{ background: "#0a1f1a", color: "#ffffff" }}>Semua Kecamatan</option>
+                    <option value="" style={{ background: "#ffffff", color: "#0f172a" }}>Semua Kecamatan</option>
                     {kecamatanOptions.map(kec => (
-                      <option key={kec} value={kec} style={{ background: "#0a1f1a", color: "#ffffff" }}>{kec}</option>
+                      <option key={kec} value={kec} style={{ background: "#ffffff", color: "#0f172a" }}>{kec}</option>
                     ))}
                   </select>
                 </div>
                 <div>
                   <label className="text-xs font-bold mb-1 block" style={{ 
-                    color: "#ffffff",
-                    textShadow: "0 0 8px rgba(34, 211, 238, 0.6)"
-                  }}>Desa</label>
+                    color: "#0f172a",}}>Desa</label>
                   <select
                     value={selectedDesa}
                     onChange={(e) => setSelectedDesa(e.target.value)}
                     className="w-full px-3 py-2 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     style={{
-                      background: "rgba(16, 185, 129, 0.15)",
-                      border: "2px solid rgba(34, 211, 238, 0.5)",
-                      color: "#ffffff",
-                      boxShadow: "0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(10, 31, 26, 0.8)",
+                      background: "#f8fafc",
+                      border: "1px solid #e2e8f0",
+                      color: "#0f172a",
+                      boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
                     }}
                     disabled={!selectedKec}
                   >
-                    <option value="" style={{ background: "#0a1f1a", color: "#ffffff" }}>Semua Desa</option>
+                    <option value="" style={{ background: "#ffffff", color: "#0f172a" }}>Semua Desa</option>
                     {desaOptions.map(desa => (
-                      <option key={desa} value={desa} style={{ background: "#0a1f1a", color: "#ffffff" }}>{desa}</option>
+                      <option key={desa} value={desa} style={{ background: "#ffffff", color: "#0f172a" }}>{desa}</option>
                     ))}
                   </select>
                 </div>
@@ -975,7 +945,7 @@ export default function Infrastruktur() {
                   }}
                   className="text-xs font-bold flex items-center gap-1 transition-all px-3 py-1.5 rounded-lg"
                   style={{ 
-                    color: "#ffffff",
+                    color: "#0f172a",
                     background: "rgba(239, 68, 68, 0.2)",
                     border: "1px solid rgba(239, 68, 68, 0.5)",
                     boxShadow: "0 0 15px rgba(239, 68, 68, 0.3)",
@@ -995,50 +965,44 @@ export default function Infrastruktur() {
         {/* Stats Cards - Enhanced Contrast */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
-            { label: "Total Desa", value: stats.totalDesa, gradient: "linear-gradient(135deg, rgba(16, 185, 129, 0.95) 0%, rgba(52, 211, 153, 0.9) 100%)", shadow: "0 8px 32px rgba(16, 185, 129, 0.5)" },
-            { label: "Rata-rata Listrik", value: stats.avgListrik, gradient: "linear-gradient(135deg, rgba(20, 184, 166, 0.95) 0%, rgba(45, 212, 191, 0.9) 100%)", shadow: "0 8px 32px rgba(20, 184, 166, 0.5)" },
-            { label: "Rata-rata Sanitasi", value: stats.avgSanitasi, gradient: "linear-gradient(135deg, rgba(34, 211, 238, 0.95) 0%, rgba(125, 211, 252, 0.9) 100%)", shadow: "0 8px 32px rgba(34, 211, 238, 0.5)" },
-            { label: "Rata-rata Aksesibilitas", value: stats.avgAksesibilitas, gradient: "linear-gradient(135deg, rgba(6, 182, 212, 0.95) 0%, rgba(34, 211, 238, 0.9) 100%)", shadow: "0 8px 32px rgba(6, 182, 212, 0.5)" },
+            { label: "Total Desa", value: stats.totalDesa, gradient: "#ffffff", shadow: "0 1px 3px rgba(15, 23, 42, 0.05)" },
+            { label: "Rata-rata Listrik", value: stats.avgListrik, gradient: "#ffffff", shadow: "0 1px 3px rgba(15, 23, 42, 0.05)" },
+            { label: "Rata-rata Sanitasi", value: stats.avgSanitasi, gradient: "#ffffff", shadow: "0 1px 3px rgba(15, 23, 42, 0.05)" },
+            { label: "Rata-rata Aksesibilitas", value: stats.avgAksesibilitas, gradient: "#ffffff", shadow: "0 1px 3px rgba(15, 23, 42, 0.05)" },
           ].map((stat, idx) => (
             <div 
               key={idx} 
-              className="rounded-xl p-4 text-white transition-transform hover:scale-105"
+              className="rounded-2xl p-5 text-slate-900 transition-colors hover:border-emerald-300"
               style={{
                 background: stat.gradient,
-                boxShadow: `${stat.shadow}, inset 0 0 30px rgba(255, 255, 255, 0.15)`,
-                border: "2px solid rgba(255, 255, 255, 0.3)",
+                boxShadow: stat.shadow,
+                border: "1px solid #e2e8f0",
               }}
             >
-              <p className="text-xs sm:text-sm font-bold mb-1" style={{
-                textShadow: "0 2px 4px rgba(0, 0, 0, 0.5)"
-              }}>{stat.label}</p>
-              <p className="text-2xl sm:text-3xl font-black" style={{
-                textShadow: "0 3px 6px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.4)"
-              }}>{stat.value}</p>
+              <p className="text-xs sm:text-sm font-bold mb-1" style={{}}>{stat.label}</p>
+              <p className="text-2xl sm:text-3xl font-black" style={{}}>{stat.value}</p>
             </div>
           ))}
         </div>
         {/* Map Section - Enhanced */}
         <div
-          className="rounded-xl shadow-xl overflow-hidden transition-transform hover:scale-[1.01]"
+          className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
           style={{
-            background: "rgba(10, 31, 26, 0.95)",
-            border: "2px solid rgba(34, 211, 238, 0.5)",
-            boxShadow: "0 0 40px rgba(16, 185, 129, 0.4), inset 0 0 30px rgba(34, 211, 238, 0.1)",
+            background: "#ffffff",
+            border: "1px solid #e2e8f0",
+            boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
           }}
         >
           <div
             className="px-4 py-3"
             style={{
-              background: "linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2))",
-              borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-              boxShadow: "0 4px 15px rgba(34, 211, 238, 0.3)",
+              background: "#f8fafc",
+              borderBottom: "1px solid #e2e8f0",
+              boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
             }}
           >
             <h2 className="text-base sm:text-lg font-black" style={{
-              color: "#ffffff",
-              textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.7)"
-            }}>
+              color: "#0f172a",}}>
               Sebaran Desa ({mapMarkers.length} lokasi)
             </h2>
           </div>
@@ -1047,29 +1011,25 @@ export default function Infrastruktur() {
               markers={mapMarkers}
               renderTooltip={(marker) => (
                 <div
-                  className="px-4 py-3 rounded-xl shadow-2xl text-white space-y-2 max-w-xs"
+                  className="px-4 py-3 rounded-xl shadow-2xl text-slate-900 space-y-2 max-w-xs"
                   style={{
-                    background: "rgba(10, 31, 26, 0.98)",
-                    border: "2px solid rgba(34, 211, 238, 0.6)",
-                    backdropFilter: "blur(20px)",
-                    boxShadow: "0 8px 32px rgba(34, 211, 238, 0.5), 0 0 60px rgba(16, 185, 129, 0.3), inset 0 0 30px rgba(34, 211, 238, 0.15)",
+                    background: "#ffffff",
+                    border: "1px solid #e2e8f0",
+                    
+                    boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
                     fontSize: '14px',
                     lineHeight: '1.5'
                   }}
                 >
                   <div className="font-black text-lg tracking-tight" style={{
-                    color: "#ffffff",
-                    textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.8)"
-                  }}>
+                    color: "#0f172a",}}>
                     {marker.name}
                   </div>
                   <div className="space-y-1 text-xs font-semibold" style={{
-                    color: "#ffffff",
-                    textShadow: "0 0 8px rgba(255, 255, 255, 0.6), 0 1px 3px rgba(0, 0, 0, 0.7)"
-                  }}>
+                    color: "#0f172a",}}>
                     {marker.kecamatan && (
                       <div className="flex items-center gap-1">
-                        <span className="text-[12px]">📍</span>
+                        
                         <span>Kec. {marker.kecamatan}</span>
                       </div>
                     )}
@@ -1084,54 +1044,44 @@ export default function Infrastruktur() {
                     <div
                       className="mt-2 px-3 py-1.5 rounded-lg font-black text-sm whitespace-nowrap"
                       style={{
-                        color: "#ffffff",
-                        background: "linear-gradient(135deg, rgba(34, 211, 238, 0.3), rgba(16, 185, 129, 0.3))",
-                        border: "2px solid rgba(34, 211, 238, 0.6)",
-                        boxShadow: "0 0 20px rgba(34, 211, 238, 0.5), inset 0 0 15px rgba(16, 185, 129, 0.3)",
-                        textShadow: "0 0 10px rgba(34, 211, 238, 0.8)"
-                      }}
+                        color: "#0f172a",
+                        background: "#ecfdf5",
+                        border: "1px solid #e2e8f0",
+                        boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",}}
                     >
                       {marker.label}
                     </div>
                   )}
                   {(marker.skor_transportasi !== undefined || marker.skor_aksesibilitas !== undefined || marker.skor_air !== undefined || marker.skor_sanitasi !== undefined) && (
                     <div className="mt-2 pt-2 space-y-1" style={{
-                      borderTop: "1px solid rgba(34, 211, 238, 0.4)"
+                      borderTop: "1px solid #e2e8f0"
                     }}>
                       {marker.skor_transportasi !== undefined && (
                         <div className="flex justify-between text-sm font-bold">
-                          <span style={{ color: "#ffffff", textShadow: "0 0 8px rgba(255, 255, 255, 0.5)" }}>Transportasi:</span>
+                          <span style={{ color: "#0f172a",}}>Transportasi:</span>
                           <span style={{ 
-                            color: "#22d3ee",
-                            textShadow: "0 0 12px rgba(34, 211, 238, 0.9)"
-                          }}>{Number(marker.skor_transportasi).toFixed(1)}</span>
+                            color: "#059669",}}>{Number(marker.skor_transportasi).toFixed(1)}</span>
                         </div>
                       )}
                       {marker.skor_aksesibilitas !== undefined && (
                         <div className="flex justify-between text-sm font-bold">
-                          <span style={{ color: "#ffffff", textShadow: "0 0 8px rgba(255, 255, 255, 0.5)" }}>Aksesibilitas:</span>
+                          <span style={{ color: "#0f172a",}}>Aksesibilitas:</span>
                           <span style={{ 
-                            color: "#22d3ee",
-                            textShadow: "0 0 12px rgba(34, 211, 238, 0.9)"
-                          }}>{Number(marker.skor_aksesibilitas).toFixed(1)}</span>
+                            color: "#059669",}}>{Number(marker.skor_aksesibilitas).toFixed(1)}</span>
                         </div>
                       )}
                       {marker.skor_air !== undefined && (
                         <div className="flex justify-between text-sm font-bold">
-                          <span style={{ color: "#ffffff", textShadow: "0 0 8px rgba(255, 255, 255, 0.5)" }}>Air:</span>
+                          <span style={{ color: "#0f172a",}}>Air:</span>
                           <span style={{ 
-                            color: "#22d3ee",
-                            textShadow: "0 0 12px rgba(34, 211, 238, 0.9)"
-                          }}>{Number(marker.skor_air).toFixed(1)}</span>
+                            color: "#059669",}}>{Number(marker.skor_air).toFixed(1)}</span>
                         </div>
                       )}
                       {marker.skor_sanitasi !== undefined && (
                         <div className="flex justify-between text-sm font-bold">
-                          <span style={{ color: "#ffffff", textShadow: "0 0 8px rgba(255, 255, 255, 0.5)" }}>Sanitasi:</span>
+                          <span style={{ color: "#0f172a",}}>Sanitasi:</span>
                           <span style={{ 
-                            color: "#22d3ee",
-                            textShadow: "0 0 12px rgba(34, 211, 238, 0.9)"
-                          }}>{Number(marker.skor_sanitasi).toFixed(1)}</span>
+                            color: "#059669",}}>{Number(marker.skor_sanitasi).toFixed(1)}</span>
                         </div>
                       )}
                     </div>
@@ -1147,25 +1097,23 @@ export default function Infrastruktur() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Chart 1 - Distribusi Cluster */}
             <div 
-              className="rounded-xl shadow-xl overflow-hidden transition-transform hover:scale-[1.01]"
+              className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
               style={{
-                background: "rgba(10, 31, 26, 0.95)",
-                border: "2px solid rgba(34, 211, 238, 0.5)",
-                boxShadow: "0 0 40px rgba(16, 185, 129, 0.4), inset 0 0 30px rgba(34, 211, 238, 0.1)",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
               }}
             >
               <div 
                 className="px-4 py-3"
                 style={{
-                  borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-                  background: "linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2))",
-                  boxShadow: "0 4px 15px rgba(34, 211, 238, 0.3)",
+                  borderBottom: "1px solid #e2e8f0",
+                  background: "#f8fafc",
+                  boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
                 }}
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
-                  color: "#ffffff",
-                  textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.7)"
-                }}>
+                  color: "#0f172a",}}>
                   Distribusi Kluster Infrastruktur
                 </h2>
               </div>
@@ -1188,19 +1136,19 @@ export default function Infrastruktur() {
                     </Pie>
                     <Tooltip 
                       contentStyle={{ 
-                        background: 'rgba(10, 31, 26, 0.98)',
-                        border: '2px solid rgba(34, 211, 238, 0.6)',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
                         borderRadius: '12px',
                         fontSize: '12px',
                         fontWeight: 'bold',
-                        boxShadow: '0 0 30px rgba(34, 211, 238, 0.5)',
+                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                       }} 
                       labelStyle={{
-                        color: "#ffffff",
+                        color: "#0f172a",
                         fontWeight: "bold",
                       }}
                       itemStyle={{
-                        color: "#22d3ee",
+                        color: "#059669",
                         fontWeight: "bold",
                       }}
                     />
@@ -1210,26 +1158,24 @@ export default function Infrastruktur() {
             </div>
             {/* Chart 2 - Skor Infrastruktur dengan Filter */}
             <div 
-              className="rounded-xl shadow-xl overflow-hidden transition-transform hover:scale-[1.01]"
+              className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
               style={{
-                background: "rgba(10, 31, 26, 0.95)",
-                border: "2px solid rgba(34, 211, 238, 0.5)",
-                boxShadow: "0 0 40px rgba(16, 185, 129, 0.4), inset 0 0 30px rgba(34, 211, 238, 0.1)",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
               }}
             >
               <div 
                 className="px-4 py-3"
                 style={{
-                  borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-                  background: "linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2))",
-                  boxShadow: "0 4px 15px rgba(34, 211, 238, 0.3)",
+                  borderBottom: "1px solid #e2e8f0",
+                  background: "#f8fafc",
+                  boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
                 }}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                   <h2 className="text-sm sm:text-base font-black" style={{ 
-                    color: "#ffffff",
-                    textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.7)"
-                  }}>
+                    color: "#0f172a",}}>
                     Rata-rata Skor per {chartData.label}
                   </h2>
                   <select
@@ -1237,28 +1183,28 @@ export default function Infrastruktur() {
                     onChange={(e) => setSelectedInfra(e.target.value)}
                     className="px-2 py-1 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 w-full sm:w-auto"
                     style={{
-                      background: "rgba(16, 185, 129, 0.15)",
-                      border: "2px solid rgba(34, 211, 238, 0.5)",
-                      color: "#ffffff",
-                      boxShadow: "0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 10px rgba(10, 31, 26, 0.8)",
+                      background: "#f8fafc",
+                      border: "1px solid #e2e8f0",
+                      color: "#0f172a",
+                      boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
                     }}
                   >
-                    <option value="skor_listrik" style={{ background: "#0a1f1a", color: "#ffffff" }}>Listrik</option>
-                    <option value="skor_sanitasi" style={{ background: "#0a1f1a", color: "#ffffff" }}>Sanitasi</option>
-                    <option value="skor_air" style={{ background: "#0a1f1a", color: "#ffffff" }}>Air</option>
-                    <option value="skor_transportasi" style={{ background: "#0a1f1a", color: "#ffffff" }}>Transportasi</option>
-                    <option value="skor_digital" style={{ background: "#0a1f1a", color: "#ffffff" }}>Digital</option>
-                    <option value="skor_aksesibilitas" style={{ background: "#0a1f1a", color: "#ffffff" }}>Aksesibilitas</option>
+                    <option value="skor_listrik" style={{ background: "#ffffff", color: "#0f172a" }}>Listrik</option>
+                    <option value="skor_sanitasi" style={{ background: "#ffffff", color: "#0f172a" }}>Sanitasi</option>
+                    <option value="skor_air" style={{ background: "#ffffff", color: "#0f172a" }}>Air</option>
+                    <option value="skor_transportasi" style={{ background: "#ffffff", color: "#0f172a" }}>Transportasi</option>
+                    <option value="skor_digital" style={{ background: "#ffffff", color: "#0f172a" }}>Digital</option>
+                    <option value="skor_aksesibilitas" style={{ background: "#ffffff", color: "#0f172a" }}>Aksesibilitas</option>
                   </select>
                 </div>
               </div>
               <div className="p-3 sm:p-4">
                 <ResponsiveContainer width="100%" height={250}>
                   <BarChart data={chartData.data} margin={{ top: 5, right: 10, left: -10, bottom: 10 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(34, 211, 238, 0.3)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
                     <XAxis 
                       dataKey="name" 
-                      stroke="#ffffff"
+                      stroke="#64748b"
                       angle={-45} 
                       textAnchor="end" 
                       height={80} 
@@ -1266,22 +1212,22 @@ export default function Infrastruktur() {
                       interval={0}
                       style={{ fontWeight: 'bold' }}
                     />
-                    <YAxis stroke="#ffffff" fontSize={12} style={{ fontWeight: 'bold' }} />
+                    <YAxis stroke="#64748b" fontSize={12} style={{ fontWeight: 'bold' }} />
                     <Tooltip 
                       contentStyle={{ 
-                        background: 'rgba(10, 31, 26, 0.98)',
-                        border: '2px solid rgba(34, 211, 238, 0.6)',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
                         borderRadius: '12px',
                         fontSize: '12px',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontWeight: 'bold',
-                        boxShadow: '0 0 30px rgba(34, 211, 238, 0.5)',
+                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                       }} 
-                      labelStyle={{ color: '#ffffff', fontWeight: 'bold' }}
-                      itemStyle={{ color: '#22d3ee', fontWeight: 'bold' }}
+                      labelStyle={{ color: '#0f172a', fontWeight: 'bold' }}
+                      itemStyle={{ color: '#059669', fontWeight: 'bold' }}
                     />
-                    <Legend wrapperStyle={{ fontSize: '12px', color: '#ffffff', fontWeight: 'bold' }} />
-                    <Bar dataKey="value" fill="#10b981" radius={[6, 6, 0, 0]} />
+                    <Legend wrapperStyle={{ fontSize: '12px', color: '#0f172a', fontWeight: 'bold' }} />
+                    <Bar dataKey="value" fill="#059669" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -1291,75 +1237,71 @@ export default function Infrastruktur() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Chart 3 - Akses Air */}
             <div 
-              className="rounded-xl shadow-xl overflow-hidden transition-transform hover:scale-[1.01]"
+              className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
               style={{
-                background: "rgba(10, 31, 26, 0.95)",
-                border: "2px solid rgba(34, 211, 238, 0.5)",
-                boxShadow: "0 0 40px rgba(16, 185, 129, 0.4), inset 0 0 30px rgba(34, 211, 238, 0.1)",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
               }}
             >
               <div 
                 className="px-4 py-3"
                 style={{
-                  borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-                  background: "linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2))",
-                  boxShadow: "0 4px 15px rgba(34, 211, 238, 0.3)",
+                  borderBottom: "1px solid #e2e8f0",
+                  background: "#f8fafc",
+                  boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
                 }}
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
-                  color: "#ffffff",
-                  textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.7)"
-                }}>
+                  color: "#0f172a",}}>
                   Akses Air Bersih
                 </h2>
               </div>
               <div className="p-3 sm:p-4">
                 <ResponsiveContainer width="100%" height={250}>
                   <BarChart data={aksesAirChartData} margin={{ top: 5, right: 10, left: -10, bottom: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(34, 211, 238, 0.3)" />
-                    <XAxis dataKey="name" stroke="#ffffff" fontSize={12} style={{ fontWeight: 'bold' }} />
-                    <YAxis stroke="#ffffff" fontSize={12} style={{ fontWeight: 'bold' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="name" stroke="#64748b" fontSize={12} style={{ fontWeight: 'bold' }} />
+                    <YAxis stroke="#64748b" fontSize={12} style={{ fontWeight: 'bold' }} />
                     <Tooltip 
                       formatter={(value) => [`${Number(value).toFixed(1)}%`, "Persentase"]}
                       contentStyle={{ 
-                        background: 'rgba(10, 31, 26, 0.98)',
-                        border: '2px solid rgba(34, 211, 238, 0.6)',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
                         borderRadius: '12px',
                         fontSize: '12px',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontWeight: 'bold',
-                        boxShadow: '0 0 30px rgba(34, 211, 238, 0.5)',
+                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                       }} 
-                      labelStyle={{ color: '#ffffff', fontWeight: 'bold' }}
-                      itemStyle={{ color: '#22d3ee', fontWeight: 'bold' }}
+                      labelStyle={{ color: '#0f172a', fontWeight: 'bold' }}
+                      itemStyle={{ color: '#059669', fontWeight: 'bold' }}
                     />
-                    <Legend wrapperStyle={{ fontSize: '12px', color: '#ffffff', fontWeight: 'bold' }} />
-                    <Bar dataKey="value" fill="#7dd3fc" radius={[6, 6, 0, 0]} />
+                    <Legend wrapperStyle={{ fontSize: '12px', color: '#0f172a', fontWeight: 'bold' }} />
+                    <Bar dataKey="value" fill="#0284C7" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </div>
             {/* Chart 4 - Penerangan Jalan */}
             <div 
-              className="rounded-xl shadow-xl overflow-hidden transition-transform hover:scale-[1.01]"
+              className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
               style={{
-                background: "rgba(10, 31, 26, 0.95)",
-                border: "2px solid rgba(34, 211, 238, 0.5)",
-                boxShadow: "0 0 40px rgba(16, 185, 129, 0.4), inset 0 0 30px rgba(34, 211, 238, 0.1)",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
               }}
             >
               <div 
                 className="px-4 py-3"
                 style={{
-                  borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-                  background: "linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2))",
-                  boxShadow: "0 4px 15px rgba(34, 211, 238, 0.3)",
+                  borderBottom: "1px solid #e2e8f0",
+                  background: "#f8fafc",
+                  boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
                 }}
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
-                  color: "#ffffff",
-                  textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.7)"
-                }}>
+                  color: "#0f172a",}}>
                   Penerangan Jalan
                 </h2>
               </div>
@@ -1382,19 +1324,19 @@ export default function Infrastruktur() {
                     </Pie>
                     <Tooltip 
                       contentStyle={{ 
-                        background: 'rgba(10, 31, 26, 0.98)',
-                        border: '2px solid rgba(34, 211, 238, 0.6)',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
                         borderRadius: '12px',
                         fontSize: '12px',
                         fontWeight: 'bold',
-                        boxShadow: '0 0 30px rgba(34, 211, 238, 0.5)',
+                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                       }} 
                       labelStyle={{
-                        color: "#ffffff",
+                        color: "#0f172a",
                         fontWeight: "bold",
                       }}
                       itemStyle={{
-                        color: "#22d3ee",
+                        color: "#059669",
                         fontWeight: "bold",
                       }}
                     />
@@ -1407,25 +1349,23 @@ export default function Infrastruktur() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
             {/* Chart 5 - Sanitasi Layak */}
             <div 
-              className="rounded-xl shadow-xl overflow-hidden transition-transform hover:scale-[1.01]"
+              className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
               style={{
-                background: "rgba(10, 31, 26, 0.95)",
-                border: "2px solid rgba(34, 211, 238, 0.5)",
-                boxShadow: "0 0 40px rgba(16, 185, 129, 0.4), inset 0 0 30px rgba(34, 211, 238, 0.1)",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
               }}
             >
               <div 
                 className="px-4 py-3"
                 style={{
-                  borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-                  background: "linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2))",
-                  boxShadow: "0 4px 15px rgba(34, 211, 238, 0.3)",
+                  borderBottom: "1px solid #e2e8f0",
+                  background: "#f8fafc",
+                  boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
                 }}
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
-                  color: "#ffffff",
-                  textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.7)"
-                }}>
+                  color: "#0f172a",}}>
                   Sanitasi Layak
                 </h2>
               </div>
@@ -1448,19 +1388,19 @@ export default function Infrastruktur() {
                     </Pie>
                     <Tooltip 
                       contentStyle={{ 
-                        background: 'rgba(10, 31, 26, 0.98)',
-                        border: '2px solid rgba(34, 211, 238, 0.6)',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
                         borderRadius: '12px',
                         fontSize: '12px',
                         fontWeight: 'bold',
-                        boxShadow: '0 0 30px rgba(34, 211, 238, 0.5)',
+                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                       }} 
                       labelStyle={{
-                        color: "#ffffff",
+                        color: "#0f172a",
                         fontWeight: "bold",
                       }}
                       itemStyle={{
-                        color: "#22d3ee",
+                        color: "#059669",
                         fontWeight: "bold",
                       }}
                     />
@@ -1470,49 +1410,47 @@ export default function Infrastruktur() {
             </div>
             {/* Chart 6 - Jalan & Irigasi */}
             <div 
-              className="rounded-xl shadow-xl overflow-hidden transition-transform hover:scale-[1.01]"
+              className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
               style={{
-                background: "rgba(10, 31, 26, 0.95)",
-                border: "2px solid rgba(34, 211, 238, 0.5)",
-                boxShadow: "0 0 40px rgba(16, 185, 129, 0.4), inset 0 0 30px rgba(34, 211, 238, 0.1)",
+                background: "#ffffff",
+                border: "1px solid #e2e8f0",
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
               }}
             >
               <div 
                 className="px-4 py-3"
                 style={{
-                  borderBottom: "2px solid rgba(34, 211, 238, 0.5)",
-                  background: "linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(34, 211, 238, 0.2))",
-                  boxShadow: "0 4px 15px rgba(34, 211, 238, 0.3)",
+                  borderBottom: "1px solid #e2e8f0",
+                  background: "#f8fafc",
+                  boxShadow: "0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03)",
                 }}
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
-                  color: "#ffffff",
-                  textShadow: "0 0 15px rgba(34, 211, 238, 0.8), 0 2px 6px rgba(0, 0, 0, 0.7)"
-                }}>
+                  color: "#0f172a",}}>
                   Infrastruktur Jalan & Irigasi
                 </h2>
               </div>
               <div className="p-3 sm:p-4">
                 <ResponsiveContainer width="100%" height={250}>
                   <BarChart data={jalanIrigasiChartData} margin={{ top: 5, right: 10, left: -10, bottom: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(34, 211, 238, 0.3)" />
-                    <XAxis dataKey="name" stroke="#ffffff" fontSize={12} style={{ fontWeight: 'bold' }} />
-                    <YAxis stroke="#ffffff" fontSize={12} style={{ fontWeight: 'bold' }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <XAxis dataKey="name" stroke="#64748b" fontSize={12} style={{ fontWeight: 'bold' }} />
+                    <YAxis stroke="#64748b" fontSize={12} style={{ fontWeight: 'bold' }} />
                     <Tooltip 
                       contentStyle={{ 
-                        background: 'rgba(10, 31, 26, 0.98)',
-                        border: '2px solid rgba(34, 211, 238, 0.6)',
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
                         borderRadius: '12px',
                         fontSize: '12px',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontWeight: 'bold',
-                        boxShadow: '0 0 30px rgba(34, 211, 238, 0.5)',
+                        boxShadow: '0 10px 25px rgba(15, 23, 42, 0.08)',
                       }} 
-                      labelStyle={{ color: '#ffffff', fontWeight: 'bold' }}
-                      itemStyle={{ color: '#22d3ee', fontWeight: 'bold' }}
+                      labelStyle={{ color: '#0f172a', fontWeight: 'bold' }}
+                      itemStyle={{ color: '#059669', fontWeight: 'bold' }}
                     />
-                    <Legend wrapperStyle={{ fontSize: '12px', color: '#ffffff', fontWeight: 'bold' }} />
-                    <Bar dataKey="avg" fill="#10b981" name="Rata-rata" radius={[6, 6, 0, 0]} />
+                    <Legend wrapperStyle={{ fontSize: '12px', color: '#0f172a', fontWeight: 'bold' }} />
+                    <Bar dataKey="avg" fill="#059669" name="Rata-rata" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

@@ -249,7 +249,7 @@ export default function DataMentah() {
       if (selectedCluster === "Pendidikan") {
         const typedRow = row as EducationData;
         return (
-          <tr key={`${row.id || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${row.id || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             {/* Perubahan warna teks nomor urut */}
             <td className="py-3 px-4 text-[#E6F2EF]">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
@@ -279,7 +279,7 @@ export default function DataMentah() {
       } else if (selectedCluster === "Tipologi") {
         const typedRow = row as TipologiData;
         return (
-          <tr key={`${row.id || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${row.id || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             <td className="py-3 px-4 text-[#E6F2EF]">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KEC}</td>
@@ -307,7 +307,7 @@ export default function DataMentah() {
       } else if (selectedCluster === "Infrastruktur") {
         const typedRow = row as InfrastrukturData;
         return (
-          <tr key={`${row.id || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${row.id || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             <td className="py-3 px-4 text-[#E6F2EF]">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KEC}</td>
@@ -336,7 +336,7 @@ export default function DataMentah() {
       } else if (selectedCluster === "Ekonomi") {
         const typedRow = row as EkonomiData;
         return (
-          <tr key={`${row.id || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${row.id || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             <td className="py-3 px-4 text-[#E6F2EF]">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KEC}</td>
@@ -365,7 +365,7 @@ export default function DataMentah() {
       } else if (selectedCluster === "Kesehatan") {
         const typedRow = row as HealthData;
         return (
-          <tr key={`${row.id || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${row.id || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             <td className="py-3 px-4 text-[#E6F2EF]">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KEC}</td>
@@ -400,7 +400,7 @@ export default function DataMentah() {
       } else if (selectedCluster === "Digital") {
         const typedRow = row as DigitalData;
         return (
-          <tr key={`${row.id || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${row.id || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             <td className="py-3 px-4 text-[#E6F2EF] text-center">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KEC}</td>
@@ -430,7 +430,7 @@ export default function DataMentah() {
       } else if (selectedCluster === "Lingkungan") {
         const typedRow = row as LingkunganData;
         return (
-          <tr key={`${typedRow.IDDESA || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${typedRow.IDDESA || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             <td className="py-3 px-4 text-[#E6F2EF]">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KEC}</td>
@@ -458,7 +458,7 @@ export default function DataMentah() {
       } else {
         // Format umum untuk klaster lain
         return (
-          <tr key={`${row.id || globalIndex}`} className="border-b border-gray-700 hover:bg-gray-700 transition-colors">
+          <tr key={`${row.id || globalIndex}`} className="border-b border-slate-200 hover:bg-slate-100 transition-colors">
             <td className="py-3 px-4 text-[#E6F2EF]">{globalIndex + 1}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KAB}</td>
             <td className="py-3 px-4 text-[#E6F2EF]">{row.NAMA_KEC}</td>
@@ -779,7 +779,7 @@ export default function DataMentah() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Data Mentah</h1>
+          <h1 className="text-3xl font-bold text-slate-900 mb-2">Data Mentah</h1>
           <p className="text-muted-foreground">Data mentah siDesa sebelum diproses</p>
         </div>
         <div className="flex gap-3 flex-wrap justify-end">
@@ -802,7 +802,7 @@ export default function DataMentah() {
                 </select>
                 <button
                   onClick={downloadCSV}
-                  className="px-3 py-2 bg-green-600 text-white border border-green-700 rounded-md text-sm font-medium hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500"
+                  className="px-3 py-2 bg-emerald-600 text-white border border-emerald-700 rounded-md text-sm font-medium hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   Download Raw CSV
                 </button>
@@ -814,9 +814,9 @@ export default function DataMentah() {
       <div
         className="rounded-xl shadow-md overflow-hidden p-4"
         style={{
-          background: "rgba(10, 31, 26, 0.7)",
-          border: "1px solid rgba(34, 211, 238, 0.2)",
-          boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
         }}
       >
         <input
@@ -829,10 +829,10 @@ export default function DataMentah() {
           }}
           className="
             w-full px-4 py-2 
-            bg-[rgba(255,255,255,0.1)] 
-            border border-[rgba(34,211,238,0.3)] 
+            bg-slate-50 
+            border border-slate-200 
             rounded-lg 
-            text-white text-sm
+            text-slate-900 text-sm
             placeholder-gray-400
             focus:outline-none
             focus:ring-2 focus:ring-teal-400 
@@ -845,9 +845,9 @@ export default function DataMentah() {
       <div 
         className="
           rounded-xl shadow-md overflow-hidden
-          bg-[rgba(10,31,26,0.7)]
-          border border-[rgba(34,211,238,0.2)]
-          shadow-[0_0_30px_rgba(16,185,129,0.1)]
+          bg-white
+          border border-slate-200
+          shadow-sm
         "
       >
         {/* MOBILE TABLE */}
@@ -855,7 +855,7 @@ export default function DataMentah() {
           {paginatedData.length > 0 ? (
             renderMobileRows()
           ) : (
-            <p className="text-center text-gray-400 py-4">
+            <p className="text-center text-slate-500 py-4">
               Tidak ada data ditemukan
             </p>
           )}
@@ -864,9 +864,9 @@ export default function DataMentah() {
         <div className="hidden sm:block sm:overflow-x-auto">
           <table className="w-full text-sm">
             <thead
-              className="bg-gray-900/40 border-b border-gray-700/60 backdrop-blur-sm"
+              className="bg-slate-50 border-b border-slate-200 backdrop-blur-sm"
             >
-              <tr className="border-b border-gray-700">
+              <tr className="border-b border-slate-200">
                 {getTableHeaders().map((header, i) => {
                   const centerIndex = [0, 4, 5, 7, 8, 9, 10]
                   const alignClass = centerIndex.includes(i)
@@ -875,7 +875,7 @@ export default function DataMentah() {
                   return (
                     <th
                       key={i}
-                      className={`${alignClass} py-3 px-4 text-[#C8FFD4]`}
+                      className={`${alignClass} py-3 px-4 text-slate-700`}
                     >
                       {header}
                     </th>
@@ -890,7 +890,7 @@ export default function DataMentah() {
                 <tr>
                   <td
                     colSpan={getTableHeaders().length}
-                    className="py-3 px-4 text-center text-[#A8DCC8]"
+                    className="py-3 px-4 text-center text-slate-600"
                   >
                     Tidak ada data ditemukan
                   </td>
@@ -900,9 +900,9 @@ export default function DataMentah() {
           </table>
         </div>
         {/* PAGINATION */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-4 pt-4 border-t border-[#c9ece7] p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mt-4 pt-4 border-t border-slate-200 p-6">
           {/* Info jumlah data */}
-          <div className="text-white text-xs sm:text-sm">
+          <div className="text-slate-900 text-xs sm:text-sm">
             Menampilkan{" "}
             {paginatedData.length > 0
               ? (currentPage - 1) * itemsPerPage + 1
@@ -918,10 +918,10 @@ export default function DataMentah() {
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
               disabled={currentPage === 1}
               className="
-                px-3 py-1 sm:px-4 sm:py-2 rounded font-medium text-xs sm:text-sm text-white 
-                border border-[#c9ece7]
+                px-3 py-1 sm:px-4 sm:py-2 rounded font-medium text-xs sm:text-sm text-slate-900 
+                border border-slate-200
                 disabled:opacity-50 disabled:cursor-not-allowed 
-                hover:bg-gray-700 transition-colors
+                hover:bg-slate-100 transition-colors
               "
             >
               Sebelumnya
@@ -947,8 +947,8 @@ export default function DataMentah() {
                       px-2 py-1 sm:px-3 sm:py-2 rounded text-xs sm:text-sm
                       ${
                         currentPage === pageNum
-                          ? "bg-green-600 text-white"
-                          : "border border-gray-400 text-white hover:bg-gray-700"
+                          ? "bg-emerald-600 text-white"
+                          : "border border-gray-400 text-slate-900 hover:bg-slate-100"
                       }
                     `}
                   >
@@ -962,10 +962,10 @@ export default function DataMentah() {
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
               disabled={currentPage === totalPages}
               className="
-                px-3 py-1 sm:px-4 sm:py-2 rounded font-medium text-xs sm:text-sm text-white 
-                border border-[#c9ece7]
+                px-3 py-1 sm:px-4 sm:py-2 rounded font-medium text-xs sm:text-sm text-slate-900 
+                border border-slate-200
                 disabled:opacity-50 disabled:cursor-not-allowed 
-                hover:bg-gray-700 transition-colors
+                hover:bg-slate-100 transition-colors
               "
             >
               Selanjutnya
@@ -978,27 +978,27 @@ export default function DataMentah() {
         <div 
               className="rounded-xl shadow-md overflow-hidden"
               style={{
-                background: "rgba(10, 31, 26, 0.7)", // Warna latar dari digital.txt
-                border: "1px solid rgba(34, 211, 238, 0.2)", // Warna border dari digital.txt
-                boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)", // Bayangan dari digital.txt
+                background: "#ffffff", // Warna latar dari digital.txt
+                border: "1px solid #e2e8f0", // Warna border dari digital.txt
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)", // Bayangan dari digital.txt
               }}
             >
           <div className="p-6">
             <p className="text-muted-foreground text-sm">Total Records (Filtered)</p>
-            <p className="text-3xl font-bold text-white mt-2">{filteredData.length}</p>
+            <p className="text-3xl font-bold text-slate-900 mt-2">{filteredData.length}</p>
           </div>
         </div>
         <div 
               className="rounded-xl shadow-md overflow-hidden"
               style={{
-                background: "rgba(10, 31, 26, 0.7)", // Warna latar dari digital.txt
-                border: "1px solid rgba(34, 211, 238, 0.2)", // Warna border dari digital.txt
-                boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)", // Bayangan dari digital.txt
+                background: "#ffffff", // Warna latar dari digital.txt
+                border: "1px solid #e2e8f0", // Warna border dari digital.txt
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)", // Bayangan dari digital.txt
               }}
             >
           <div className="p-6">
             <p className="text-muted-foreground text-sm">Total Klaster</p>
-            <p className="text-3xl font-bold text-white mt-2">
+            <p className="text-3xl font-bold text-slate-900 mt-2">
               {[...new Set(filteredData.map(r => r.cluster))].length}
             </p>
           </div>
@@ -1006,14 +1006,14 @@ export default function DataMentah() {
         <div 
               className="rounded-xl shadow-md overflow-hidden"
               style={{
-                background: "rgba(10, 31, 26, 0.7)", // Warna latar dari digital.txt
-                border: "1px solid rgba(34, 211, 238, 0.2)", // Warna border dari digital.txt
-                boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)", // Bayangan dari digital.txt
+                background: "#ffffff", // Warna latar dari digital.txt
+                border: "1px solid #e2e8f0", // Warna border dari digital.txt
+                boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)", // Bayangan dari digital.txt
               }}
             >
           <div className="p-6">
             <p className="text-muted-foreground text-sm">Halaman Saat Ini</p>
-            <p className="text-3xl font-bold text-white mt-2">{currentPage} / {totalPages || 1}</p>
+            <p className="text-3xl font-bold text-slate-900 mt-2">{currentPage} / {totalPages || 1}</p>
           </div>
         </div>  
       </div>

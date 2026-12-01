@@ -21,14 +21,7 @@ import {
   Radar,
 } from "recharts";
 
-// --- GANTI DENGAN SUPABASE CLIENT ANDA ---
-import { createClient } from "@supabase/supabase-js";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-);
-// ---------------------------------------
+import { supabase } from "@/lib/supabaseClient";
 
 // Mapping nama tabel di Supabase
 const TABLE_NAMES: Record<string, string> = {
@@ -110,15 +103,14 @@ type ClusterStats = {
 };
 
 const scatterCOLORS = [
-  "#10F0A0", // neon teal
-  "#2EE6FF", // neon cyan
-  "#B4FF4A", // neon green
-
-  "#FFEA00", // neon yellow
-  "#FF7AE6", // neon pink-magenta
-  "#7F7CFF", // neon violet
+  "#059669",
+  "#0284C7",
+  "#4F46E5",
+  "#D97706",
+  "#E11D48",
+  "#0D9488",
 ];
-const COLORS = ["#10b981", "#14b8a6", "#22d3ee", "#34d399", "#06b6d4", "#7dd3fc"]
+const COLORS = ["#059669", "#0284C7", "#4F46E5", "#D97706", "#0D9488", "#64748B"]
 
 export default function Clustering() {
   const [selectedCluster, setSelectedCluster] = useState<string>("Infrastruktur");
@@ -360,10 +352,10 @@ export default function Clustering() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">
+          <h1 className="text-3xl font-bold text-slate-900 mb-2">
             Analisis Clustering – {selectedCluster}
           </h1>
-          <p className="text-teal-300">
+          <p className="text-emerald-700">
             Pengelompokan desa berdasarkan karakteristik {selectedCluster.toLowerCase()} untuk prioritas intervensi kebijakan
           </p>
         </div>
@@ -371,7 +363,7 @@ export default function Clustering() {
           <div className="flex flex-col gap-1">
             <h2 
               className="text-xs font-bold text-black"
-              style={{ color: "#d4f4e8" }}
+              style={{ color: "#0f172a" }}
             >PILIH DOMAIN
             </h2>
             <select
@@ -383,9 +375,9 @@ export default function Clustering() {
               }}
               className="px-2 py-1 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm focus:outline-none focus:ring-2 w-full sm:w-auto"
               style={{
-                background: "rgba(16, 185, 129, 0.15)",
-                border: "1px solid rgba(34, 211, 238, 0.3)",
-                color: "#d4f4e8",
+                background: "#f8fafc",
+                border: "1px solid #e2e8f0",
+                color: "#0f172a",
               }}
             >
               {clusterFilterList.map((cls) => (
@@ -400,17 +392,17 @@ export default function Clustering() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-gradient-to-br from-[#06b6d4] to-[#22d3ee] rounded-xl p-6 text-white shadow-lg">
+        <div className="bg-gradient-to-br from-[#06b6d4] to-[#22d3ee] rounded-xl p-6 text-slate-900 shadow-lg">
           <p className="text-sm opacity-90">Jumlah Cluster</p>
           <p className="text-4xl font-bold mt-2">{uniqueClusters.length || "-"}</p>
           <p className="text-xs mt-1 opacity-75">Kategori pengelompokan</p>
         </div>
-        <div className="bg-gradient-to-br from-[#10b981] to-[#34d399] rounded-xl p-6 text-white shadow-lg">
+        <div className="bg-gradient-to-br from-[#10b981] to-[#34d399] rounded-xl p-6 text-slate-900 shadow-lg">
           <p className="text-sm opacity-90">Total Desa</p>
           <p className="text-4xl font-bold mt-2">{chartData.length || "-"}</p>
           <p className="text-xs mt-1 opacity-75">Dianalisis dalam sistem</p>
         </div>
-        <div className="bg-gradient-to-br from-[#14b8a6] to-[#5eead4] rounded-xl p-6 text-white shadow-lg">
+        <div className="bg-gradient-to-br from-[#14b8a6] to-[#5eead4] rounded-xl p-6 text-slate-900 shadow-lg">
           <p className="text-sm opacity-90">Cluster Terbesar</p>
           <p className="text-4xl font-bold mt-2">
             {clusterStats.length > 0
@@ -423,7 +415,7 @@ export default function Clustering() {
               : ""}
           </p>
         </div>
-        <div className="bg-gradient-to-br from-[#22d3ee] to-[#7dd3fc] rounded-xl p-6 text-white shadow-lg">
+        <div className="bg-gradient-to-br from-[#22d3ee] to-[#7dd3fc] rounded-xl p-6 text-slate-900 shadow-lg">
           <p className="text-sm opacity-90">Status Data</p>
           <p className="text-2xl font-bold mt-2">
             {loading ? "⏳ Memuat..." : error ? "❌ Error" : "✅ Siap"}
@@ -450,22 +442,22 @@ export default function Clustering() {
         <div
           className="xl:col-span-8 rounded-xl shadow-md overflow-hidden"
           style={{
-            background: "rgba(10, 31, 26, 0.7)", // latar digital
-            border: "1px solid rgba(34, 211, 238, 0.2)", // border digital
-            boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)", // shadow digital
+            background: "#ffffff", // latar digital
+            border: "1px solid #e2e8f0", // border digital
+            boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)", // shadow digital
           }}
         >
           {/* HEADER */}
           <div
             className="px-4 py-3 flex items-center justify-between"
             style={{
-              borderBottom: "1px solid rgba(34, 211, 238, 0.2)",
-              background: "rgba(16, 185, 129, 0.08)", // header digital
+              borderBottom: "1px solid #e2e8f0",
+              background: "#f8fafc", // header digital
             }}
           >
             <h2
               className="text-sm sm:text-base font-semibold"
-              style={{ color: "#d4f4e8" }}
+              style={{ color: "#0f172a" }}
             >
               Distribusi Spatial Cluster
             </h2>
@@ -476,9 +468,9 @@ export default function Clustering() {
               <span
                 className="text-xs px-3 py-1 rounded-full font-medium"
                 style={{
-                  background: "rgba(34, 211, 238, 0.15)",
-                  color: "#d4f4e8",
-                  border: "1px solid rgba(34, 211, 238, 0.3)",
+                  background: "#ecfdf5",
+                  color: "#0f172a",
+                  border: "1px solid #e2e8f0",
                 }}
               >
                 {chartData.length} desa
@@ -493,7 +485,7 @@ export default function Clustering() {
                     border: "1px solid rgba(234, 179, 8, 0.3)",
                   }}
                 >
-                  📊 Menampilkan {sampledData.length} sample
+                  Menampilkan {sampledData.length} sample
                 </span>
               )}
             </div>
@@ -508,12 +500,12 @@ export default function Clustering() {
                     className="animate-spin rounded-full h-12 w-12 border-b-2 mx-auto mb-4"
                     style={{ borderColor: "#34d399" }}
                   ></div>
-                  <p className="text-gray-300">Memuat data clustering...</p>
+                  <p className="text-slate-600">Memuat data clustering...</p>
                 </div>
               </div>
             ) : chartData.length === 0 ? (
               <div className="flex items-center justify-center" style={{ height: "520px" }}>
-                <p className="text-gray-300 text-center">📊 Tidak ada data tersedia</p>
+                <p className="text-slate-600 text-center">Tidak ada data tersedia</p>
               </div>
             ) : (
               <div style={{ height: "520px", width: "100%" }}>
@@ -521,7 +513,7 @@ export default function Clustering() {
                   <ScatterChart margin={{ top: 5, right: 15, bottom: 45, left: 65 }}>
 
                     {/* GRID */}
-                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
 
                     {/* X-AXIS */}
                     <XAxis
@@ -535,12 +527,12 @@ export default function Clustering() {
                         style: {
                           fontWeight: "bold",
                           fontSize: 12,
-                          fill: "#d4f4e8",
+                          fill: "#475569",
                         },
                       }}
                       stroke="#94a3b8"
                       domain={[0, 100]}
-                      tick={{ fontSize: 11, fill: "#cbd5e1" }}
+                      tick={{ fontSize: 11, fill: "#64748b" }}
                     />
 
                     {/* Y-AXIS */}
@@ -556,32 +548,32 @@ export default function Clustering() {
                         style: {
                           fontWeight: "bold",
                           fontSize: 12,
-                          fill: "#d4f4e8",
+                          fill: "#475569",
                           textAnchor: "middle",
                         },
                       }}
                       stroke="#94a3b8"
                       domain={[0, 100]}
-                      tick={{ fontSize: 11, fill: "#cbd5e1" }}
+                      tick={{ fontSize: 11, fill: "#64748b" }}
                       width={55}
                     />
 
                     {/* TOOLTIP DIGITAL */}
                     <Tooltip
                       contentStyle={{
-                        background: "rgba(10, 31, 26, 0.95)",
-                        border: "1px solid rgba(34, 211, 238, 0.3)",
+                        background: "#ffffff",
+                        border: "1px solid #e2e8f0",
                         borderRadius: "8px",
                         padding: "12px",
                       }}
 
                       labelStyle={{
-                        color: "#d4f4e8",      // warna label tooltip
+                        color: "#0f172a",      // warna label tooltip
                         fontWeight: "bold",
                       }}
 
                       itemStyle={{
-                        color: "#d4f4e8",      // warna nilai tooltip
+                        color: "#0f172a",      // warna nilai tooltip
                       }}
 
                       formatter={(value: any, name: string) => {
@@ -610,8 +602,8 @@ export default function Clustering() {
                         const data = payload[0]?.payload;
                         return (
                           <div>
-                            <p className="font-bold text-teal-300">{data?.nama_desa || "Desa"}</p>
-                            <p className="text-xs text-teal-100">{data?.kecamatan || ""}</p>
+                            <p className="font-bold text-emerald-700">{data?.nama_desa || "Desa"}</p>
+                            <p className="text-xs text-slate-500">{data?.kecamatan || ""}</p>
                           </div>
                         );
                       }}
@@ -624,7 +616,7 @@ export default function Clustering() {
                       wrapperStyle={{
                         paddingTop: "5px",
                         fontSize: "10px",
-                        color: "#d4f4e8",
+                        color: "#0f172a",
                       }}
                       iconSize={8}
                       onClick={(e) => {
@@ -655,22 +647,22 @@ export default function Clustering() {
         <div
           className="xl:col-span-4 rounded-xl shadow-md overflow-hidden"
           style={{
-            background: "rgba(10, 31, 26, 0.7)", // Warna latar dari digital.txt
-            border: "1px solid rgba(34, 211, 238, 0.2)", // Border card
-            boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)", // Shadow
+            background: "#ffffff", // Warna latar dari digital.txt
+            border: "1px solid #e2e8f0", // Border card
+            boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)", // Shadow
           }}
         >
           {/* HEADER */}
           <div
             className="px-4 py-3"
             style={{
-              borderBottom: "1px solid rgba(34, 211, 238, 0.2)", // Border bawah header
-              background: "rgba(16, 185, 129, 0.08)", // Background header
+              borderBottom: "1px solid #e2e8f0", // Border bawah header
+              background: "#f8fafc", // Background header
             }}
           >
             <h2
               className="text-sm sm:text-base font-semibold"
-              style={{ color: "#d4f4e8" }} // Warna teks dari digital.txt
+              style={{ color: "#0f172a" }} // Warna teks dari digital.txt
             >
               Proporsi Cluster
             </h2>
@@ -704,11 +696,11 @@ export default function Clustering() {
                       <Tooltip
                         formatter={(value) => [`${value} desa`, "Jumlah"]}
                         contentStyle={{
-                          background: "rgba(10, 31, 26, 0.95)", // Latar tooltip digital.txt
-                          border: "1px solid rgba(34, 211, 238, 0.3)", // Border tooltip
+                          background: "#ffffff", // Latar tooltip digital.txt
+                          border: "1px solid #e2e8f0", // Border tooltip
                           borderRadius: "8px",
                           fontSize: "12px",
-                          color: "#d4f4e8", // Teks tooltip digital.txt
+                          color: "#0f172a", // Teks tooltip digital.txt
                         }}
                       />
                     </PieChart>
@@ -733,11 +725,11 @@ export default function Clustering() {
                             className="w-3 h-3 rounded-full flex-shrink-0"
                             style={{ backgroundColor: COLORS[clusterId] }}
                           ></div>
-                          <span className="text-sm font-medium text-white">
+                          <span className="text-sm font-medium text-slate-900">
                             {stat.name}
                           </span>
                         </div>
-                        <span className="text-sm font-bold text-white">
+                        <span className="text-sm font-bold text-slate-900">
                           {stat.value}
                         </span>
                       </div>
@@ -750,7 +742,7 @@ export default function Clustering() {
                 className="flex items-center justify-center"
                 style={{ height: "520px" }}
               >
-                <p className="text-gray-400">Tidak ada data</p>
+                <p className="text-slate-500">Tidak ada data</p>
               </div>
             )}
           </div>
@@ -762,23 +754,23 @@ export default function Clustering() {
       <div
         className="rounded-xl shadow-lg overflow-hidden"
         style={{
-          background: "rgba(10, 31, 26, 0.7)",
-          border: "1px solid rgba(34, 211, 238, 0.25)",
-          boxShadow: "0 0 25px rgba(16, 185, 129, 0.20)",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
         }}
       >
         {/* HEADER */}
         <div
           className="px-5 py-4"
           style={{
-            background: "rgba(16, 185, 129, 0.08)",
-            borderBottom: "1px solid rgba(34, 211, 238, 0.25)",
+            background: "#f8fafc",
+            borderBottom: "1px solid #e2e8f0",
           }}
         >
-          <h2 className="text-lg font-semibold text-teal-300">
+          <h2 className="text-lg font-semibold text-emerald-700">
             Profil Karakteristik per Cluster
           </h2>
-          <p className="text-sm text-gray-300 mt-1">
+          <p className="text-sm text-slate-600 mt-1">
             Perbandingan rata-rata indikator antar cluster
           </p>
         </div>
@@ -790,20 +782,20 @@ export default function Clustering() {
               <RadarChart data={radarData}>
                 
                 {/* Grid */}
-                <PolarGrid stroke="rgba(34, 211, 238, 0.2)" />
+                <PolarGrid stroke="#e2e8f0" />
 
                 {/* Label keliling */}
                 <PolarAngleAxis
                   dataKey="metric"
-                  tick={{ fill: "#e5e7eb", fontSize: 12, fontWeight: "500" }}
+                  tick={{ fill: "#475569", fontSize: 12, fontWeight: "500" }}
                 />
 
                 {/* Sumbu radius */}
                 <PolarRadiusAxis
                   angle={90}
                   domain={[0, 100]}
-                  tick={{ fill: "#cbd5e1", fontSize: 10 }}
-                  stroke="rgba(34, 211, 238, 0.25)"
+                  tick={{ fill: "#64748b", fontSize: 10 }}
+                  stroke="#cbd5e1"
                 />
 
                 {/* Radar Cluster */}
@@ -824,7 +816,7 @@ export default function Clustering() {
                   wrapperStyle={{
                     paddingTop: "20px",
                     fontSize: "12px",
-                    color: "#e2e8f0",
+                    color: "#475569",
                   }}
                   iconSize={10}
                 />
@@ -832,19 +824,19 @@ export default function Clustering() {
                 {/* Tooltip */}
                 <Tooltip
                   contentStyle={{
-                    background: "rgba(15, 23, 42, 0.85)",
-                    border: "1px solid rgba(34, 211, 238, 0.3)",
+                    background: "#ffffff",
+                    border: "1px solid #e2e8f0",
                     borderRadius: "8px",
-                    color: "#f8fafc",
+                    color: "#0f172a",
                   }}
-                  labelStyle={{ color: "#f8fafc", fontWeight: "600" }}
-                  itemStyle={{ color: "#f8fafc" }}
+                  labelStyle={{ color: "#0f172a", fontWeight: "600" }}
+                  itemStyle={{ color: "#0f172a" }}
                 />
               </RadarChart>
             </ResponsiveContainer>
           ) : (
             <div className="flex items-center justify-center h-[440px]">
-              <p className="text-gray-400 text-sm">Tidak ada data radar</p>
+              <p className="text-slate-500 text-sm">Tidak ada data radar</p>
             </div>
           )}
         </div>
@@ -854,21 +846,21 @@ export default function Clustering() {
       <div
         className="rounded-xl shadow-lg overflow-hidden"
         style={{
-          background: "rgba(10, 31, 26, 0.65)",
-          border: "1px solid rgba(34, 211, 238, 0.18)",
-          boxShadow: "0 0 25px rgba(16, 185, 129, 0.15)",
-          backdropFilter: "blur(4px)",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
+          
         }}
       >
         {/* HEADER */}
         <div
           className="px-6 py-4"
           style={{
-            background: "rgba(16, 185, 129, 0.08)",
-            borderBottom: "1px solid rgba(34, 211, 238, 0.22)",
+            background: "#f8fafc",
+            borderBottom: "1px solid #e2e8f0",
           }}
         >
-          <h2 className="text-lg font-bold text-teal-300">
+          <h2 className="text-lg font-bold text-emerald-700">
             Karakteristik & Prioritas Cluster
           </h2>
         </div>
@@ -891,21 +883,20 @@ export default function Clustering() {
 
             const priorityLevel =
               avgPriority < 35
-                ? "🔴 Tinggi"
+                ? "Tinggi"
                 : avgPriority < 66
-                ? "🟡 Sedang"
-                : "🟢 Rendah";
+                ? "Sedang"
+                : "Rendah";
 
             return (
               <div
                 key={idx}
                 className="rounded-lg p-4 transition shadow-sm hover:shadow-md cursor-pointer"
                 style={{
-                  background:
-                    "linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03))",
+                  background: "#ffffff",
                   borderLeft: `4px solid ${scatterCOLORS[clusterId]}`,
                   boxShadow: `0 0 12px ${scatterCOLORS[clusterId]}25`,
-                  backdropFilter: "blur(3px)",
+                  
                 }}
                 onClick={() => {
                   setSelectedClusterId(clusterId);
@@ -915,25 +906,25 @@ export default function Clustering() {
                 {/* TOP ROW */}
                 <div className="flex justify-between items-start mb-2">
                   <div>
-                    <p className="font-bold text-teal-200 text-lg">{stat.name}</p>
-                    <p className="text-sm text-gray-300">{stat.label}</p>
+                    <p className="font-bold text-slate-900 text-lg">{stat.name}</p>
+                    <p className="text-sm text-slate-600">{stat.label}</p>
                   </div>
 
                   <div className="text-right">
-                    <p className="text-sm font-semibold text-gray-200">
+                    <p className="text-sm font-semibold text-slate-700">
                       {count} desa ({percentage}%)
                     </p>
-                    <p className="text-xs mt-1 text-gray-300">
+                    <p className="text-xs mt-1 text-slate-600">
                       Prioritas: <span className="font-bold">{priorityLevel}</span>
                     </p>
                   </div>
                 </div>
 
                 {/* DETAIL */}
-                <div className="mt-3 pt-2 border-t border-gray-700/40">
-                  <p className="text-xs text-gray-300">
+                <div className="mt-3 pt-2 border-t border-slate-200">
+                  <p className="text-xs text-slate-600">
                     Skor rata-rata {config.priorityMetric.replace(/_/g, " ")}:{" "}
-                    <span className="font-semibold text-teal-200">
+                    <span className="font-semibold text-slate-900">
                       {avgPriority.toFixed(1)}
                     </span>
                   </p>
@@ -949,19 +940,19 @@ export default function Clustering() {
       <div
         className="rounded-xl p-6 shadow-lg"
         style={{
-          background: "rgba(10, 31, 26, 0.65)",
-          border: "1px solid rgba(34, 211, 238, 0.18)",
-          boxShadow: "0 0 25px rgba(16, 185, 129, 0.15)",
-          backdropFilter: "blur(4px)",
+          background: "#ffffff",
+          border: "1px solid #e2e8f0",
+          boxShadow: "0 1px 3px rgba(15, 23, 42, 0.05)",
+          
         }}
       >
         {/* HEADER */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-lg font-bold text-teal-300">
+            <h2 className="text-lg font-bold text-emerald-700">
               Detail Desa – Cluster {selectedClusterId}
             </h2>
-            <p className="text-sm text-gray-300 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Menampilkan {startIndex + 1}–{Math.min(endIndex, filteredVillages.length)} dari{" "}
               {filteredVillages.length} desa
             </p>
@@ -971,14 +962,14 @@ export default function Clustering() {
             {/* SEARCH INPUT */}
             <input
               type="text"
-              placeholder="🔍 Cari desa atau kecamatan..."
+              placeholder="Cari desa atau kecamatan..."
               value={searchTerm}
               onChange={(e) => {
                 setSearchTerm(e.target.value);
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 rounded-lg text-sm text-gray-200
-                        bg-gray-800/40 border border-teal-500/30
+              className="px-4 py-2 rounded-lg text-sm text-slate-700
+                        bg-slate-50 border border-teal-500/30
                         placeholder-gray-400
                         focus:outline-none focus:ring-2 focus:ring-teal-400"
             />
@@ -990,19 +981,19 @@ export default function Clustering() {
                 setSearchTerm("");
                 setCurrentPage(1);
               }}
-              className="px-4 py-2 bg-red-600/80 text-white rounded-lg text-sm font-medium
-                        hover:bg-red-600 transition shadow-sm"
+              className="px-4 py-2 bg-rose-600 text-white rounded-lg text-sm font-medium
+                        hover:bg-rose-700 transition shadow-sm"
             >
-              ✕ Tutup
+              Tutup
             </button>
           </div>
         </div>
 
         {/* TABLE */}
-        <div className="overflow-x-auto rounded-lg border border-white/10">
+        <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full text-sm">
             <thead
-              className="bg-gray-900/40 border-b border-gray-700/60"
+              className="bg-slate-50 border-b border-slate-200"
               style={{ backdropFilter: "blur(6px)" }}
             >
               <tr>
@@ -1010,7 +1001,7 @@ export default function Clustering() {
                   (title, i) => (
                     <th
                       key={i}
-                      className={`px-4 py-3 font-bold text-gray-200 ${
+                      className={`px-4 py-3 font-bold text-slate-700 ${
                         i >= 4 && i <= 5 ? "text-center" : "text-center"
                       }`}
                     >
@@ -1021,14 +1012,14 @@ export default function Clustering() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-700/40">
+            <tbody className="divide-y divide-slate-200">
               {currentVillages.map((village, idx) => (
                 <tr
                   key={idx}
-                  className="hover:bg-gray-800/40 transition text-gray-300"
+                  className="hover:bg-slate-50 transition text-slate-600"
                 >
                   <td className="px-4 py-3 text-center ">{startIndex + idx + 1}</td>
-                  <td className="px-4 py-3 text-center font-medium text-gray-100">{village.nama_desa}</td>
+                  <td className="px-4 py-3 text-center font-medium text-slate-900">{village.nama_desa}</td>
                   <td className="px-4 py-3 text-center">{village.kecamatan}</td>
                   <td className="px-4 py-3 text-center">{village.kabupaten}</td>
 
@@ -1037,7 +1028,7 @@ export default function Clustering() {
 
                   <td className="px-4 py-3 text-center">
                     <span
-                      className="px-3 py-1 rounded-full text-xs font-medium text-white shadow"
+                      className="px-3 py-1 rounded-full text-xs font-semibold text-white shadow-sm"
                       style={{
                         backgroundColor: clusterColors[selectedClusterId],
                       }}
@@ -1051,7 +1042,7 @@ export default function Clustering() {
           </table>
 
           {filteredVillages.length === 0 && (
-            <p className="text-center py-8 text-gray-400">
+            <p className="text-center py-8 text-slate-500">
               Tidak ada desa yang sesuai dengan pencarian
             </p>
           )}
@@ -1059,11 +1050,11 @@ export default function Clustering() {
 
         {/* PAGINATION */}
         {filteredVillages.length > 0 && (
-          <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-700/50">
-            <div className="text-sm text-gray-300">
+          <div className="flex items-center justify-between mt-6 pt-4 border-t border-slate-200">
+            <div className="text-sm text-slate-600">
               Halaman{" "}
-              <span className="font-bold text-teal-300">{currentPage}</span> dari{" "}
-              <span className="font-bold text-teal-300">{totalPages}</span>
+              <span className="font-bold text-emerald-700">{currentPage}</span> dari{" "}
+              <span className="font-bold text-emerald-700">{totalPages}</span>
             </div>
 
             <div className="flex gap-2">
@@ -1073,8 +1064,8 @@ export default function Clustering() {
                 disabled={currentPage === 1}
                 className={`px-4 py-2 rounded-lg text-sm transition ${
                   currentPage === 1
-                    ? "bg-gray-700/40 text-gray-500 cursor-not-allowed"
-                    : "bg-teal-600/80 text-white hover:bg-teal-600"
+                    ? "bg-slate-100 text-gray-500 cursor-not-allowed"
+                    : "bg-emerald-600 text-white hover:bg-emerald-700"
                 }`}
               >
                 ← Back
@@ -1100,8 +1091,8 @@ export default function Clustering() {
                       onClick={() => setCurrentPage(pageNum)}
                       className={`px-3 py-2 rounded-lg text-sm transition ${
                         currentPage === pageNum
-                          ? "bg-teal-600 text-white shadow"
-                          : "bg-gray-800/40 text-gray-300 hover:bg-gray-700/40"
+                          ? "bg-emerald-600 text-white shadow"
+                          : "bg-slate-50 text-slate-600 hover:bg-slate-100"
                       }`}
                     >
                       {pageNum}
@@ -1116,8 +1107,8 @@ export default function Clustering() {
                 disabled={currentPage === totalPages}
                 className={`px-4 py-2 rounded-lg text-sm transition ${
                   currentPage === totalPages
-                    ? "bg-gray-700/40 text-gray-500 cursor-not-allowed"
-                    : "bg-teal-600/80 text-white hover:bg-teal-600"
+                    ? "bg-slate-100 text-gray-500 cursor-not-allowed"
+                    : "bg-emerald-600 text-white hover:bg-emerald-700"
                 }`}
               >
                 Next →

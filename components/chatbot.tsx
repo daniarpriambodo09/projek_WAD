@@ -4,7 +4,8 @@ import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
 import ReactMarkdown from "react-markdown"
-import { useChatbotContext } from '@/context/ChatbotContext';
+import { MessageSquare, RotateCcw, Send, Sparkles, X } from "lucide-react"
+import { useChatbotContext } from "@/context/ChatbotContext"
 
 interface Message {
   role: "user" | "assistant"
@@ -495,56 +496,77 @@ export default function Chatbot() {
     <>
       {!isOpen && (
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-[#385723] border-2 border-primary shadow-lg hover:shadow-2xl hover:scale-110 transition-all flex items-center justify-center z-40"
-          title="Buka chat"
+          className="fixed right-6 bottom-6 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-600 text-white shadow-[0_10px_28px_rgba(5,150,105,0.35)] transition-all hover:bg-emerald-700"
+          title="Buka AI Assistant siDesa"
         >
-          <svg className="w-7 h-7 text-primary" fill="white" viewBox="0 0 24 24">
-            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12h-8v-2h8v2zm0-4h-8V8h8v2z" />
-          </svg>
+          <MessageSquare className="h-5 w-5" strokeWidth={2} />
         </button>
       )}
 
       {isOpen && (
-        <div className="fixed bottom-6 right-6 w-80 h-96 bg-secondary/40 border-2 border-primary/30 rounded-xl shadow-2xl flex flex-col z-50 overflow-hidden backdrop-blur-sm">
-          {/* Header dengan gradient hijau kalem */}
-          <div className="flex items-center justify-between p-4 border-b border-primary/20 bg-gradient-to-r from-primary/20 to-primary/10">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-              <h3 className="font-semibold text-foreground text-sm">AI Assistant siDesa</h3>
+        <div className="fixed right-4 bottom-4 z-50 flex h-[470px] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.16)] sm:right-6 sm:bottom-6">
+          {/* Executive Light Header */}
+          <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/80 px-4 py-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/80">
+                <Sparkles className="h-4 w-4" />
+              </span>
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900">
+                  AI Assistant siDesa
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  Analisis Konteks Wilayah
+                </p>
+              </div>
             </div>
-            <div className="flex gap-2">
+            <div className="flex items-center gap-1.5">
               <button
+                type="button"
                 onClick={handleReset}
-                title="Reset conversation"
-                className="text-xs px-2 py-1 bg-primary/20 hover:bg-primary/30 rounded transition-colors text-primary font-medium"
+                title="Reset percakapan"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
               >
+                <RotateCcw className="h-3 w-3" />
                 Reset
               </button>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="w-7 h-7 flex items-center justify-center bg-primary/10 hover:bg-primary/20 rounded transition-colors text-black"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-200/70 hover:text-slate-900"
                 title="Tutup chat"
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <X className="h-4 w-4" />
               </button>
             </div>
           </div>
 
-          <div ref={messagesContainerRef} className="flex-1 overflow-y-auto p-3 space-y-3 min-h-0 bg-white/30">
+          <div
+            ref={messagesContainerRef}
+            className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-slate-50/50 p-3.5"
+          >
             {messages.map((msg, idx) => (
-              <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
+              <div
+                key={idx}
+                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+              >
                 <div
-                  className={`max-w-xs px-3 py-2 rounded-lg text-sm ${
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     msg.role === "user"
-                      ? "bg-[#9AB283] text-black rounded-br-none shadow-md"
-                      : "bg-white/80 text-foreground rounded-bl-none shadow-sm border border-primary/10"
+                      ? "rounded-br-sm bg-emerald-600 text-white shadow-sm"
+                      : "rounded-bl-sm border border-slate-200 bg-white text-slate-800 shadow-sm"
                   }`}
                 >
-                  <ReactMarkdown className="prose prose-sm max-w-none">{msg.content}</ReactMarkdown>
-                  <p className="text-xs mt-1 opacity-60">
+                  <ReactMarkdown className="prose prose-sm max-w-none prose-p:my-1 prose-ul:my-1 prose-li:my-0.5">
+                    {msg.content}
+                  </ReactMarkdown>
+                  <p
+                    className={`mt-1 text-[10px] ${
+                      msg.role === "user" ? "text-emerald-100" : "text-slate-400"
+                    }`}
+                  >
                     {msg.timestamp.toLocaleTimeString("id-ID", {
                       hour: "2-digit",
                       minute: "2-digit",
@@ -555,17 +577,17 @@ export default function Chatbot() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-white/80 text-foreground px-3 py-2 rounded-lg text-sm rounded-bl-none shadow-sm border border-primary/10">
-                  <div className="flex gap-1">
-                    <div className="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
-                    <div
-                      className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                      style={{ animationDelay: "0.1s" }}
-                    ></div>
-                    <div
-                      className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                      style={{ animationDelay: "0.2s" }}
-                    ></div>
+                <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm">
+                  <div className="flex gap-1.5">
+                    <span className="h-2 w-2 animate-bounce rounded-full bg-emerald-500" />
+                    <span
+                      className="h-2 w-2 animate-bounce rounded-full bg-emerald-500"
+                      style={{ animationDelay: "0.12s" }}
+                    />
+                    <span
+                      className="h-2 w-2 animate-bounce rounded-full bg-emerald-500"
+                      style={{ animationDelay: "0.24s" }}
+                    />
                   </div>
                 </div>
               </div>
@@ -573,27 +595,31 @@ export default function Chatbot() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Error Message */}
           {error && (
-            <div className="px-3 py-2 bg-red-900/20 border-t border-red-700/30 text-red-600 text-xs">{error}</div>
+            <div className="border-t border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-700">
+              {error}
+            </div>
           )}
 
-          <form onSubmit={handleSubmit} className="p-3 border-t border-primary/20 bg-white/40">
+          <form
+            onSubmit={handleSubmit}
+            className="border-t border-slate-200 bg-white p-3"
+          >
             <div className="flex gap-2">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Tanya AI..."
-                className="flex-1 px-3 py-2 bg-white/80 border border-primary/20 rounded-lg text-foreground text-sm placeholder-muted-foreground focus:outline-none focus:border-primary/50 focus:bg-white transition-all"
+                placeholder="Tanya insight data desa..."
+                className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none"
                 disabled={loading}
               />
               <button
                 type="submit"
-                disabled={loading}
-                className="px-3 py-2 bg-[#9ab283] hover:bg-primary/90 disabled:bg-muted rounded-lg text-black text-sm transition-colors font-medium shadow-md hover:shadow-lg"
+                disabled={loading || !input.trim()}
+                className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {loading ? "..." : "Kirim"}
+                <Send className="h-4 w-4" />
               </button>
             </div>
           </form>

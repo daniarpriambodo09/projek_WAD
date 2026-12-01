@@ -1,35 +1,41 @@
-//siDesa/app/page.tsx
 "use client"
 
 import { useState } from "react"
 import Sidebar from "@/components/sidebar"
 import Dashboard from "@/components/dashboard"
-import Chatbot from "@/components/chatbot" // Import kembali di sini
+import Chatbot from "@/components/chatbot"
 
 export default function Home() {
   const [activePage, setActivePage] = useState("overview")
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
-  // Tentukan halaman mana saja yang ingin menampilkan chatbot
   const showChatbotOnPages = [
     "overview",
     "ekonomi",
     "lingkungan",
     "infrastruktur",
-    "kesehatan", 
+    "kesehatan",
     "digital",
-    "pendidikan"
-    // tambahkan halaman lain sesuai kebutuhan
+    "pendidikan",
   ]
 
-  const shouldShowChatbot = showChatbotOnPages.includes(activePage);
+  const shouldShowChatbot = showChatbotOnPages.includes(activePage)
 
   return (
-    <div className="flex h-screen bg-gray-900 text-white">
-      <Sidebar activePage={activePage} setActivePage={setActivePage} isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Dashboard activePage={activePage} />
-        {shouldShowChatbot && <Chatbot />} {/* Tampilkan hanya jika kondisi terpenuhi */}
+    <div className="flex h-screen bg-slate-50 text-slate-900">
+      <Sidebar
+        activePage={activePage}
+        setActivePage={setActivePage}
+        isOpen={sidebarOpen}
+        setIsOpen={setSidebarOpen}
+      />
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <Dashboard
+          activePage={activePage}
+          setActivePage={setActivePage}
+          onOpenMobileSidebar={() => setSidebarOpen(true)}
+        />
+        {shouldShowChatbot && <Chatbot />}
       </div>
     </div>
   )

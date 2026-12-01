@@ -1,167 +1,153 @@
-"use client";
+"use client"
 
-import React, { PropsWithChildren } from "react";
+import {
+  CheckCircle2,
+  Cpu,
+  Database,
+  Search,
+  Sliders,
+  Sparkles,
+} from "lucide-react"
+import PageHeroBanner from "@/components/PageHeroBanner"
 
-// =====================================
-// GLOBAL CARD STYLE (Dark Glass Theme)
-// =====================================
-const cardStyle: React.CSSProperties = {
-  background: "rgba(10, 31, 26, 0.7)",
-  border: "1px solid rgba(34, 211, 238, 0.2)",
-  boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)",
-};
-
-// =====================================
-// REUSABLE CARD COMPONENT
-// =====================================
-type CardProps = PropsWithChildren<{
-  className?: string;
-}>;
-
-const Card = ({ children, className = "" }: CardProps) => (
-  <div className={`rounded-xl shadow-md overflow-hidden p-6 ${className}`} style={cardStyle}>
-    {children}
-  </div>
-);
-
-// =====================================
-// METODOLOGI PAGE
-// =====================================
 export default function Metodologi() {
   const metodologi = [
     {
       title: "Data Collection",
-      desc: "Pengumpulan data dari berbagai sumber desa menggunakan survei dan API",
-      icon: "📊",
+      desc: "Pengumpulan data multidimensional desa dari survei BPS dan API terstruktur.",
+      icon: Database,
     },
     {
       title: "Data Cleaning",
-      desc: "Pembersihan dan validasi data untuk memastikan kualitas data",
-      icon: "🧹",
+      desc: "Pembersihan, standardisasi tipe data, dan validasi integritas atribut wilayah.",
+      icon: Sparkles,
     },
     {
       title: "Exploratory Data Analysis",
-      desc: "Analisis eksplorasi untuk memahami pola dan distribusi data",
-      icon: "🔍",
+      desc: "Analisis distribusi indikator ekonomi, infrastruktur, kesehatan, pendidikan, dan digital.",
+      icon: Search,
     },
     {
       title: "Feature Engineering",
-      desc: "Pembuatan fitur baru dari data yang ada untuk meningkatkan model",
-      icon: "⚙️",
+      desc: "Konstruksi skor komposit dan normalisasi fitur untuk meningkatkan akurasi pemetaan.",
+      icon: Sliders,
     },
     {
       title: "Model Development",
-      desc: "Pengembangan model machine learning (Clustering dan PCA)",
-      icon: "🤖",
+      desc: "Penerapan K-Means Clustering dan PCA untuk merumuskan tipologi desa Jawa Timur.",
+      icon: Cpu,
     },
     {
       title: "Validation & Testing",
-      desc: "Validasi dan pengujian model untuk memastikan akurasi",
-      icon: "✓",
+      desc: "Evaluasi kualitas klaster serta integrasi visualisasi interaktif dan asisten AI.",
+      icon: CheckCircle2,
     },
-  ];
+  ]
+
+  const stackGroups = [
+    {
+      title: "Frontend",
+      items: ["React.js / Next.js", "Tailwind CSS", "Recharts & Leaflet", "React Markdown"],
+    },
+    {
+      title: "Backend",
+      items: ["Node.js / Express", "Google Gemini API", "Supabase PostgreSQL", "REST API"],
+    },
+    {
+      title: "Machine Learning",
+      items: ["K-Means Clustering", "Principal Component Analysis", "Scikit-learn"],
+    },
+    {
+      title: "Data Processing",
+      items: ["CSV Data Pipeline", "Data Normalization", "Feature Engineering", "Pandas / NumPy"],
+    },
+  ]
 
   return (
-    <div className="space-y-8">
-      {/* HEADER */}
-      <header>
-        <h1 className="text-3xl font-bold text-white">Metodologi</h1>
-        <p className="text-teal-300">
-          Metodologi pengembangan dashboard analitik berbasis AI
-        </p>
-      </header>
+    <div className="space-y-6">
+      <PageHeroBanner
+        image="/images/desa-pertanian-bukit.jpg"
+        imageAlt="Pertanian terasering perbukitan pedesaan Jawa"
+        badge="Pipeline Data & Pemodelan"
+        title="Metodologi Analitik"
+        subtitle="Alur rekayasa data spasial, normalisasi indikator PODES, dan pemodelan klaster tipologi desa berbasis AI."
+        meta={["6 Tahap Pipeline", "K-Means & Validasi Klaster"]}
+      />
 
-      {/* =============================================
-          METHOD STEPS
-      ============================================== */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {metodologi.map((step, idx) => (
-          <Card key={idx} className="text-white">
-            <div className="text-4xl mb-4">{step.icon}</div>
-            <h3 className="text-lg font-semibold text-teal-300 mb-2">
-              {step.title}
-            </h3>
-            <p className="text-gray-200 text-sm">{step.desc}</p>
-          </Card>
-        ))}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {metodologi.map((step, idx) => {
+          const Icon = step.icon
+          return (
+            <div
+              key={idx}
+              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-emerald-300"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
+                  <Icon className="h-5 w-5" strokeWidth={1.75} />
+                </span>
+                <span className="font-mono text-xs font-semibold text-slate-400">
+                  0{idx + 1}
+                </span>
+              </div>
+              <h3 className="text-base font-semibold text-slate-900">
+                {step.title}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                {step.desc}
+              </p>
+            </div>
+          )
+        })}
       </div>
 
-      {/* =============================================
-          TECH STACK
-      ============================================== */}
-      <Card>
-        <h2 className="text-lg font-semibold text-teal-300 mb-4">Tech Stack</h2>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* FRONTEND */}
-          <div>
-            <h3 className="text-white font-semibold mb-2">Frontend</h3>
-            <ul className="text-gray-300 text-sm space-y-1">
-              <li>• React.js / Next.js</li>
-              <li>• Tailwind CSS</li>
-              <li>• Recharts</li>
-              <li>• React Markdown</li>
-            </ul>
-          </div>
-
-          {/* BACKEND */}
-          <div>
-            <h3 className="text-white font-semibold mb-2">Backend</h3>
-            <ul className="text-gray-300 text-sm space-y-1">
-              <li>• Node.js / Express</li>
-              <li>• Google Gemini API</li>
-              <li>• CORS</li>
-              <li>• dotenv</li>
-            </ul>
-          </div>
-
-          {/* MACHINE LEARNING */}
-          <div>
-            <h3 className="text-white font-semibold mb-2">Machine Learning</h3>
-            <ul className="text-gray-300 text-sm space-y-1">
-              <li>• K-Means Clustering</li>
-              <li>• LSTM Neural Network</li>
-              <li>• Scikit-learn</li>
-            </ul>
-          </div>
-
-          {/* DATA PROCESSING */}
-          <div>
-            <h3 className="text-white font-semibold mb-2">Data Processing</h3>
-            <ul className="text-gray-300 text-sm space-y-1">
-              <li>• CSV Data Loading</li>
-              <li>• Data Normalization</li>
-              <li>• Feature Engineering</li>
-              <li>• Pandas / NumPy</li>
-            </ul>
-          </div>
-        </div>
-      </Card>
-
-      {/* =============================================
-          WORKFLOW
-      ============================================== */}
-      <Card>
-        <h2 className="text-lg font-semibold text-teal-300 mb-4">Workflow</h2>
-
-        <div className="space-y-4">
-          {[
-            "Data diambil dari data BPS",
-            "Data dibersihkan dan divalidasi",
-            "Analisis eksplorasi dilakukan",
-            "Pengembangan model Clustering",
-            "Dashboard divisualisasikan dengan Recharts",
-            "AI Chatbot terintegrasi untuk interaksi pengguna",
-          ].map((text, index) => (
-            <div key={index} className="flex items-center gap-4">
-              <div className="w-8 h-8 rounded-full bg-teal-600 flex items-center justify-center text-white font-bold">
-                {index + 1}
-              </div>
-              <p className="text-gray-300">{text}</p>
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-base font-semibold text-slate-900">Tech Stack</h2>
+        <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {stackGroups.map((group) => (
+            <div
+              key={group.title}
+              className="rounded-xl border border-slate-100 bg-slate-50/70 p-4"
+            >
+              <h3 className="text-xs font-bold tracking-wider text-emerald-700 uppercase">
+                {group.title}
+              </h3>
+              <ul className="mt-2.5 space-y-1.5 text-sm text-slate-600">
+                {group.items.map((item) => (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
-      </Card>
+      </div>
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-base font-semibold text-slate-900">Workflow Analitik</h2>
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+          {[
+            "Data diambil dari sumber resmi BPS dan PODES",
+            "Data dibersihkan, dinormalisasi, dan divalidasi",
+            "Analisis eksplorasi dilakukan per sektor wilayah",
+            "Pengembangan model Clustering dan reduksi dimensi PCA",
+            "Dashboard divisualisasikan dengan Recharts & peta Leaflet",
+            "AI Chatbot terintegrasi untuk tanya jawab berbasis konteks",
+          ].map((text, index) => (
+            <div
+              key={index}
+              className="flex items-center gap-3.5 rounded-xl border border-slate-100 bg-slate-50/60 p-3.5"
+            >
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 font-mono text-xs font-bold text-white">
+                {index + 1}
+              </div>
+              <p className="text-sm font-medium text-slate-700">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
-  );
+  )
 }

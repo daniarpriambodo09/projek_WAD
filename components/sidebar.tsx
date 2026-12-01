@@ -1,6 +1,23 @@
 "use client"
 
 import { useState } from "react"
+import {
+  BookOpen,
+  Building2,
+  ChevronRight,
+  Database,
+  GitBranch,
+  GraduationCap,
+  HeartPulse,
+  LayoutDashboard,
+  Leaf,
+  PanelLeftClose,
+  PanelLeftOpen,
+  TrendingUp,
+  Users,
+  Wifi,
+  X,
+} from "lucide-react"
 
 interface SidebarProps {
   activePage: string
@@ -9,306 +26,217 @@ interface SidebarProps {
   setIsOpen: (open: boolean) => void
 }
 
-export default function Sidebar({ activePage, setActivePage, isOpen, setIsOpen }: SidebarProps) {
-  const [expandedMenu, setExpandedMenu] = useState<string | null>("analisis")
+const MENU_GROUPS = [
+  {
+    id: "tipologi",
+    label: "Tipologi Wilayah",
+    items: [
+      { id: "overview", label: "Tipologi", icon: LayoutDashboard },
+      { id: "infrastruktur", label: "Infrastruktur", icon: Building2 },
+      { id: "ekonomi", label: "Ekonomi", icon: TrendingUp },
+      { id: "kesehatan", label: "Kesehatan", icon: HeartPulse },
+      { id: "pendidikan", label: "Pendidikan", icon: GraduationCap },
+      { id: "lingkungan", label: "Lingkungan", icon: Leaf },
+      { id: "digital", label: "Digital", icon: Wifi },
+    ],
+  },
+  {
+    id: "ml",
+    label: "Machine Learning",
+    items: [{ id: "clustering", label: "Clustering", icon: GitBranch }],
+  },
+  {
+    id: "info",
+    label: "Dokumentasi & Data",
+    items: [
+      { id: "metodologi", label: "Metodologi", icon: BookOpen },
+      { id: "data-mentah", label: "Data Mentah", icon: Database },
+      { id: "about-us", label: "About Us", icon: Users },
+    ],
+  },
+]
 
-  const iconSize = "w-12 h-12"
+export default function Sidebar({
+  activePage,
+  setActivePage,
+  isOpen,
+  setIsOpen,
+}: SidebarProps) {
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({})
 
-  const menuItems = [
-    {
-      label: "TIPOLOGI DAERAH",
-      icon: "/logo/HOME.png",
-      submenu: [
-        { label: "Tipologi", id: "overview" },
-        { label: "Infrastruktur", id: "infrastruktur" },
-        { label: "Ekonomi", id: "ekonomi" },
-        { label: "Kesehatan", id: "kesehatan" },
-        { label: "Pendidikan", id: "pendidikan" },
-        { label: "Lingkungan", id: "lingkungan" },
-        { label: "Digital", id:"digital"}
-      ],
-    },
-    {
-      label: "MACHINE LEARNING",
-      icon: "/logo/Machine Learning.png",
-      submenu: [
-        { label: "Clustering", id: "clustering" },
-      ],
-    },
-    {
-      label: "METODOLOGI",
-      icon: "/logo/Metodelogi.png",
-      submenu: [{ label: "Metodologi", id: "metodologi" }],
-    },
-    {
-      label: "INFORMATION",
-      icon: "/logo/Information_about.png",
-      submenu: [
-        { label: "ABOUT US", id: "about-us" },
-        { label: "Data Mentah", id: "data-mentah" },
-      ],
-    },
-  ]
+  const toggleGroup = (id: string) => {
+    setCollapsedGroups((prev) => ({ ...prev, [id]: !prev[id] }))
+  }
 
   return (
-    <aside
-      className={`${
-        isOpen ? "w-64" : "w-20"
-      } transition-all duration-300 flex flex-col overflow-y-auto z-20 relative`}
-      style={{
-        background: "rgba(10, 31, 26, 0.85)",
-        backdropFilter: "blur(20px)",
-        borderRight: "1px solid rgba(34, 211, 238, 0.2)",
-        boxShadow: "0 0 30px rgba(16, 185, 129, 0.1), inset 0 0 50px rgba(34, 211, 238, 0.05)",
-      }}
-    >
-      {/* Glow effect overlay */}
-      <div 
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: "linear-gradient(180deg, rgba(34, 211, 238, 0.03) 0%, transparent 50%, rgba(16, 185, 129, 0.03) 100%)",
-        }}
-      ></div>
+    <>
+      {/* Mobile backdrop when sidebar is open */}
+      {isOpen && (
+        <div
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 z-30 bg-slate-900/35 backdrop-blur-sm md:hidden"
+        />
+      )}
 
-      {/* Header dengan Logo */}
-      <div 
-        className="p-4 flex items-center justify-between relative z-10"
-        style={{
-          borderBottom: "1px solid rgba(34, 211, 238, 0.2)",
-          background: "rgba(16, 185, 129, 0.08)",
-        }}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col border-r border-slate-200 bg-white transition-all duration-200 md:static md:z-20 ${
+          isOpen
+            ? "w-64 translate-x-0"
+            : "-translate-x-full md:w-[72px] md:translate-x-0"
+        }`}
       >
-        {isOpen ? (
-          <div className="flex items-center gap-2">
-            <div 
-              className="relative"
-              style={{
-                filter: "drop-shadow(0 0 10px rgba(34, 211, 238, 0.6))",
-              }}
-            >
+        {/* Brand Header */}
+        <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-4">
+          <div className={`flex items-center gap-3 ${!isOpen ? "md:mx-auto" : ""}`}>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50 p-1.5">
               <img
                 src="/logo/LOGO.png"
                 alt="Logo siDesa"
-                className="w-12 h-12 object-contain"
+                className="h-full w-full object-contain"
               />
             </div>
-            <h1 
-              className="text-xl font-bold"
-              style={{
-                background: "linear-gradient(135deg, #22d3ee, #10b981)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                textShadow: "0 0 20px rgba(34, 211, 238, 0.3)",
-              }}
-            >
-              SiDesa
-            </h1>
-          </div>
-        ) : (
-          <div></div>
-        )}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="p-2 rounded transition-all duration-300 relative overflow-hidden group"
-          style={{
-            background: "rgba(34, 211, 238, 0.1)",
-            border: "1px solid rgba(34, 211, 238, 0.3)",
-            color: "#22d3ee",
-          }}
-          aria-label={isOpen ? "Tutup menu" : "Buka menu"}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.background = "rgba(34, 211, 238, 0.2)"
-            e.currentTarget.style.boxShadow = "0 0 15px rgba(34, 211, 238, 0.4)"
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.background = "rgba(34, 211, 238, 0.1)"
-            e.currentTarget.style.boxShadow = "none"
-          }}
-        >
-          {isOpen ? "←" : "→"}
-        </button>
-      </div>
-
-      {/* Menu Items */}
-      <nav className="flex-1 p-4 space-y-2 relative z-10">
-        {menuItems.map((menu) => (
-          <div key={menu.label}>
-            <button
-              onClick={() => setExpandedMenu(expandedMenu === menu.label ? null : menu.label)}
-              className={`w-full flex items-center justify-between p-3 rounded-lg transition-all duration-300 text-left relative overflow-hidden group ${
-                !isOpen ? 'p-2' : ''
-              }`}
-              style={{
-                background: expandedMenu === menu.label 
-                  ? "rgba(16, 185, 129, 0.15)" 
-                  : "rgba(34, 211, 238, 0.05)",
-                border: "1px solid rgba(34, 211, 238, 0.15)",
-                color: "#d4f4e8",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(16, 185, 129, 0.2)"
-                e.currentTarget.style.borderColor = "rgba(34, 211, 238, 0.4)"
-                e.currentTarget.style.boxShadow = "0 0 20px rgba(34, 211, 238, 0.2)"
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = expandedMenu === menu.label 
-                  ? "rgba(16, 185, 129, 0.15)" 
-                  : "rgba(34, 211, 238, 0.05)"
-                e.currentTarget.style.borderColor = "rgba(34, 211, 238, 0.15)"
-                e.currentTarget.style.boxShadow = "none"
-              }}
-            >
-              <span className="flex items-center gap-3">
-                <div 
-                  className={`${
-                    isOpen 
-                      ? 'w-8 h-8'
-                      : 'w-8 h-8'
-                  } relative`}
-                  style={{
-                    filter: "drop-shadow(0 0 8px rgba(34, 211, 238, 0.5))",
-                  }}
-                >
-                  <img
-                    src={menu.icon}
-                    alt={`${menu.label} icon`}
-                    className={`${
-                      isOpen 
-                        ? 'w-8 h-8'
-                        : 'w-8 h-8 object-cover'
-                    }`}
-                    style={{
-                      filter: "brightness(1.2) saturate(1.3)",
-                    }}
-                  />
-                </div>
-                {isOpen && (
-                  <span 
-                    className="text-sm font-bold"
-                    style={{
-                      color: "#d4f4e8",
-                      textShadow: "0 0 10px rgba(34, 211, 238, 0.3)",
-                    }}
-                  >
-                    {menu.label}
-                  </span>
-                )}
-              </span>
-              {isOpen && (
-                <span 
-                  className="text-xs transition-transform duration-300"
-                  style={{
-                    color: "#22d3ee",
-                    transform: expandedMenu === menu.label ? "rotate(90deg)" : "rotate(0deg)",
-                  }}
-                >
-                  ▶
-                </span>
-              )}
-            </button>
-
-            {isOpen && expandedMenu === menu.label && (
-              <div className="ml-6 space-y-1 mt-1 animate-fade-in">
-                {menu.submenu.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => setActivePage(item.id)}
-                    className={`w-full text-left p-2 rounded-lg text-sm transition-all duration-300 relative overflow-hidden ${
-                      activePage === item.id
-                        ? "font-medium"
-                        : ""
-                    }`}
-                    style={{
-                      background: activePage === item.id
-                        ? "linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(34, 211, 238, 0.15))"
-                        : "rgba(34, 211, 238, 0.03)",
-                      border: activePage === item.id
-                        ? "1px solid rgba(34, 211, 238, 0.4)"
-                        : "1px solid transparent",
-                      color: activePage === item.id ? "#22d3ee" : "#a8dcc8",
-                      boxShadow: activePage === item.id
-                        ? "0 0 15px rgba(34, 211, 238, 0.3), inset 0 0 20px rgba(16, 185, 129, 0.1)"
-                        : "none",
-                    }}
-                    onMouseEnter={(e) => {
-                      if (activePage !== item.id) {
-                        e.currentTarget.style.background = "rgba(16, 185, 129, 0.15)"
-                        e.currentTarget.style.borderColor = "rgba(34, 211, 238, 0.3)"
-                        e.currentTarget.style.color = "#d4f4e8"
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      if (activePage !== item.id) {
-                        e.currentTarget.style.background = "rgba(34, 211, 238, 0.03)"
-                        e.currentTarget.style.borderColor = "transparent"
-                        e.currentTarget.style.color = "#a8dcc8"
-                      }
-                    }}
-                  >
-                    {activePage === item.id && (
-                      <span 
-                        className="absolute left-0 top-0 bottom-0 w-1"
-                        style={{
-                          background: "linear-gradient(180deg, #22d3ee, #10b981)",
-                          boxShadow: "0 0 10px rgba(34, 211, 238, 0.6)",
-                        }}
-                      ></span>
-                    )}
-                    <span className="ml-2">{item.label}</span>
-                  </button>
-                ))}
+            {isOpen && (
+              <div className="min-w-0">
+                <p className="text-sm font-bold tracking-tight text-slate-900">
+                  siDesa
+                </p>
+                <p className="truncate text-[11px] font-medium text-slate-500">
+                  Jawa Timur Analytics
+                </p>
               </div>
             )}
           </div>
-        ))}
-      </nav>
 
-      {/* Logo di bawah menu saat sidebar tertutup */}
-      {!isOpen && (
-        <div className="mt-auto p-4 flex justify-center relative z-10">
-          <div
-            style={{
-              filter: "drop-shadow(0 0 15px rgba(34, 211, 238, 0.6))",
-            }}
-          >
-            <img
-              src="/logo/siDesa2.png"
-              alt="Logo siDesa"
-              className="w-12 h-12 object-contain"
-            />
+          {isOpen && (
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label="Tutup menu"
+              className="hidden h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 md:flex"
+            >
+              <PanelLeftClose className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          )}
+
+          {isOpen && (
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label="Tutup menu"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 md:hidden"
+            >
+              <X className="h-4 w-4" strokeWidth={1.75} />
+            </button>
+          )}
+        </div>
+
+        {/* Expand button when collapsed on desktop */}
+        {!isOpen && (
+          <div className="hidden justify-center border-b border-slate-100 py-2.5 md:flex">
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              aria-label="Buka menu"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            >
+              <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
+            </button>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Footer (hanya muncul saat terbuka) */}
-      {isOpen && (
-        <div 
-          className="p-4 text-xs relative z-10"
-          style={{
-            borderTop: "1px solid rgba(34, 211, 238, 0.2)",
-            background: "rgba(16, 185, 129, 0.05)",
-          }}
-        >
-          <p 
-            style={{
-              color: "#a8dcc8",
-              textShadow: "0 0 8px rgba(34, 211, 238, 0.2)",
-            }}
-          >
-            Dashboard Analitik
-          </p>
-          <p 
-            style={{
-              background: "linear-gradient(135deg, #22d3ee, #10b981)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              fontWeight: "bold",
-            }}
-          >
-            Berbasis AI
-          </p>
+        {/* Navigation Groups */}
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+          {MENU_GROUPS.map((group) => {
+            const isCollapsed = collapsedGroups[group.id]
+            return (
+              <div key={group.id}>
+                {isOpen && (
+                  <button
+                    type="button"
+                    onClick={() => toggleGroup(group.id)}
+                    className="mb-1.5 flex w-full items-center justify-between px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase transition-colors hover:text-slate-700"
+                  >
+                    <span>{group.label}</span>
+                    <ChevronRight
+                      className={`h-3.5 w-3.5 transition-transform ${
+                        !isCollapsed ? "rotate-90" : ""
+                      }`}
+                    />
+                  </button>
+                )}
+
+                {(!isOpen || !isCollapsed) && (
+                  <div className="space-y-1">
+                    {group.items.map((item) => {
+                      const Icon = item.icon
+                      const isActive = activePage === item.id
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          title={!isOpen ? item.label : undefined}
+                          onClick={() => {
+                            setActivePage(item.id)
+                            if (window.innerWidth < 768) setIsOpen(false)
+                          }}
+                          className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm transition-all ${
+                            isActive
+                              ? "bg-emerald-50 font-semibold text-emerald-700 ring-1 ring-emerald-200/80"
+                              : "font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                          } ${!isOpen ? "justify-center px-0" : ""}`}
+                        >
+                          {isActive && (
+                            <span className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-emerald-600" />
+                          )}
+                          <Icon
+                            className={`h-4 w-4 shrink-0 ${
+                              isActive
+                                ? "text-emerald-600"
+                                : "text-slate-400 group-hover:text-slate-700"
+                            }`}
+                            strokeWidth={1.85}
+                          />
+                          {isOpen && <span className="truncate">{item.label}</span>}
+                        </button>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )
+          })}
+        </nav>
+
+        {/* Scenic Executive Footer */}
+        <div className="shrink-0 border-t border-slate-200 p-3.5">
+          {isOpen ? (
+            <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm">
+              <img
+                src="/images/desa-terasering-pagi.jpg"
+                alt="Lanskap Desa Jawa"
+                className="h-20 w-full object-cover opacity-80"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-slate-950/20" />
+              <div className="absolute inset-x-0 bottom-0 px-3 py-2.5">
+                <p className="text-[11px] font-semibold tracking-wide text-emerald-300">
+                  Jawa Timur • 8.494 Desa
+                </p>
+                <p className="text-xs font-semibold text-white">
+                  Geospatial &amp; AI Analytics
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="flex justify-center">
+              <img
+                src="/logo/siDesa2.png"
+                alt="siDesa"
+                className="h-8 w-8 object-contain"
+              />
+            </div>
+          )}
         </div>
-      )}
-    </aside>
+      </aside>
+    </>
   )
 }

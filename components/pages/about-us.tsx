@@ -1,30 +1,25 @@
-"use client";
+"use client"
 
-import { Mail, Phone, MapPin, Globe, MessageCircle } from "lucide-react";
+import type React from "react"
+import { Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
+import PageHeroBanner from "@/components/PageHeroBanner"
 
-// =========================
-// Interfaces
-// =========================
 interface ContactItem {
-  icon: React.ElementType;
-  title: string;
-  details: string[];
+  icon: React.ElementType
+  title: string
+  details: string[]
 }
 
 interface TeamMember {
-  name: string;
-  role: string;
-  email: string;
+  name: string
+  role: string
+  email: string
 }
 
 export default function AboutUs() {
-  const whatsappNumber = "6285806940713";
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=Halo%20siDesa,%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda.`;
+  const whatsappNumber = "6285806940713"
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=Halo%20siDesa,%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda.`
 
-
-  // =========================
-  // Contact Data
-  // =========================
   const contactDetails: ContactItem[] = [
     {
       icon: Mail,
@@ -49,11 +44,8 @@ export default function AboutUs() {
       title: "Website",
       details: ["www.sidesa.go.id"],
     },
-  ];
+  ]
 
-  // =========================
-  // Team Data
-  // =========================
   const teamMembers: TeamMember[] = [
     {
       name: "Rizky Diska Pratama",
@@ -70,173 +62,150 @@ export default function AboutUs() {
       role: "Back End",
       email: "naufalaqil@ds.student.pens.ac.id",
     },
-  ];
+  ]
 
-  // =========================
-  // Contact Item Component
-  // =========================
-  const ContactCard = ({ item }: { item: ContactItem }) => (
-    <div className="flex items-start gap-4">
-      <div className="p-3 bg-teal-300/10 rounded-lg flex-shrink-0">
-        <item.icon className="w-6 h-6 text-teal-300" />
-      </div>
-      <div>
-        <h3 className="font-semibold text-white">{item.title}</h3>
-        {item.details.map((detail, idx) => (
-          <p key={idx} className="text-gray-300">
-            {detail}
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-
-  // =========================
-  // Styled Card (Glass)
-  // =========================
-  const StyledCard = ({
-    children,
-    className = "",
-  }: {
-    children: React.ReactNode;
-    className?: string;
-  }) => (
-    <div
-      className={`rounded-xl shadow-md overflow-hidden ${className}`}
-      style={{
-        background: "rgba(10, 31, 26, 0.7)",
-        border: "1px solid rgba(34, 211, 238, 0.2)",
-        boxShadow: "0 0 30px rgba(16, 185, 129, 0.1)",
-      }}
-    >
-      {children}
-    </div>
-  );
-
-  // =========================
-  // MAIN PAGE
-  // =========================
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-4xl font-bold text-white mb-2">Tentang Kami</h1>
-        <p className="text-teal-300 text-lg">
-          Dashboard Analitik siDesa - Sistem Informasi Desa Berbasis AI
-        </p>
-      </div>
+    <div className="space-y-6">
+      <PageHeroBanner
+        image="/images/desa-pemukiman-lereng.jpg"
+        imageAlt="Permukiman pedesaan lereng pegunungan Jawa"
+        badge="Profil Platform"
+        title="Tentang Kami"
+        subtitle="Dashboard Analitik siDesa — Sistem Informasi Tipologi Desa Berbasis Kecerdasan Artifisial untuk Perencanaan Wilayah Jawa Timur."
+        meta={["Sains Data Terapan • PENS", "8.494 Desa Terpetakan"]}
+      />
 
-      {/* About Section */}
-      <StyledCard>
-        <h2 className="text-2xl font-semibold text-teal-300 mb-4 p-6 pt-6 pb-2">
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-base font-semibold text-slate-900">
           Tentang Dashboard siDesa
         </h2>
-        <div className="p-6 pt-2">
-          <p className="text-gray-300 leading-relaxed mb-4">
-            Dashboard Analitik siDesa adalah platform analisis data komprehensif
-            yang dirancang untuk mendukung pengambilan keputusan di tingkat desa.
-            Dengan teknologi Artificial Intelligence dan Machine Learning, kami
-            menyediakan insights mendalam tentang infrastruktur, ekonomi, kesehatan,
-            pendidikan, dan lingkungan di wilayah Jawa Timur.
+        <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600">
+          <p>
+            Dashboard Analitik siDesa adalah platform analisis data komprehensif yang
+            dirancang untuk mendukung pengambilan keputusan pembangunan di tingkat desa.
+            Dengan teknologi Artificial Intelligence dan Machine Learning, platform ini
+            menyajikan pemetaan mendalam mengenai infrastruktur, ekonomi, kesehatan,
+            pendidikan, lingkungan, dan kesiapan digital di wilayah Jawa Timur.
           </p>
-
-          <p className="text-gray-300 leading-relaxed">
-            Platform ini mengintegrasikan data dari berbagai sumber untuk memberikan
-            gambaran holistik sehingga pemerintah desa dapat merencanakan pembangunan
-            yang lebih baik dan berkelanjutan.
+          <p>
+            Seluruh indikator terintegrasi dalam visualisasi spasial dan klasterisasi
+            multidimensional sehingga pemerintah daerah dapat merumuskan intervensi
+            berbasis data secara tepat sasaran.
           </p>
         </div>
-      </StyledCard>
+      </div>
 
-      {/* Contact Section */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Contact */}
-        <StyledCard>
-          <h2 className="text-2xl font-semibold text-teal-300 mb-6 p-6 pt-6 pb-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-5 text-base font-semibold text-slate-900">
             Hubungi Kami
           </h2>
-          <div className="p-6 pt-2 space-y-4">
-            {contactDetails.map((item, index) => (
-              <ContactCard key={index} item={item} />
-            ))}
+          <div className="space-y-4">
+            {contactDetails.map((item, index) => {
+              const Icon = item.icon
+              return (
+                <div key={index} className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
+                    <Icon className="h-4 w-4" strokeWidth={1.75} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900">
+                      {item.title}
+                    </h3>
+                    {item.details.map((detail, idx) => (
+                      <p key={idx} className="text-sm text-slate-600">
+                        {detail}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              )
+            })}
 
-            {/* WhatsApp button */}
-            <div className="flex items-start gap-4">
-              <div className="p-3 bg-green-500/10 rounded-lg flex-shrink-0">
-                <MessageCircle className="w-6 h-6 text-green-500" />
+            <div className="flex items-start gap-3.5 border-t border-slate-100 pt-4">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
+                <MessageCircle className="h-4 w-4" />
               </div>
-              <div className="w-full">
-                <h3 className="font-semibold text-white">WhatsApp</h3>
+              <div>
+                <h3 className="text-sm font-semibold text-slate-900">WhatsApp</h3>
                 <a
                   href={whatsappLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium transition-colors duration-200"
+                  className="mt-2 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700"
                 >
-                  <MessageCircle className="w-4 h-4" />
+                  <MessageCircle className="h-3.5 w-3.5" />
                   Hubungi via WhatsApp
                 </a>
               </div>
             </div>
           </div>
-        </StyledCard>
+        </div>
 
-        {/* Office Hours */}
-        <StyledCard>
-          <h2 className="text-2xl font-semibold text-teal-300 mb-6 p-6 pt-6 pb-2">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-5 text-base font-semibold text-slate-900">
             Jam Operasional
           </h2>
-
-          <div className="p-6 pt-2 space-y-4">
-            <div>
-              <h3 className="font-semibold text-white mb-1">Hari Kerja</h3>
-              <p className="text-gray-300">Senin - Jumat: 08:00 - 17:00 WIB</p>
+          <div className="space-y-4 text-sm">
+            <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+              <h3 className="font-semibold text-slate-900">Hari Kerja</h3>
+              <p className="mt-0.5 text-slate-600">Senin - Jumat: 08:00 - 17:00 WIB</p>
             </div>
-
-            <div>
-              <h3 className="font-semibold text-white mb-1">Hari Sabtu</h3>
-              <p className="text-gray-300">08:00 - 12:00 WIB</p>
+            <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+              <h3 className="font-semibold text-slate-900">Hari Sabtu</h3>
+              <p className="mt-0.5 text-slate-600">08:00 - 12:00 WIB</p>
             </div>
-
-            <div>
-              <h3 className="font-semibold text-white mb-1">
-                Minggu & Libur Nasional
+            <div className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5">
+              <h3 className="font-semibold text-slate-900">
+                Minggu &amp; Libur Nasional
               </h3>
-              <p className="text-gray-300">Tutup</p>
+              <p className="mt-0.5 text-slate-600">Tutup</p>
             </div>
 
-            <div className="pt-4 border-t border-gray-600/40 mt-6">
-              <h3 className="font-semibold text-white mb-1">Dukungan Teknis</h3>
-              <p className="text-gray-400 text-sm">
-                Untuk pertanyaan teknis dan laporan bug, silakan hubungi tim support
-                melalui email, telepon, atau WhatsApp selama jam operasional.
+            <div className="border-t border-slate-100 pt-4">
+              <h3 className="font-semibold text-slate-900">Dukungan Teknis</h3>
+              <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                Untuk pertanyaan teknis atau laporan bug, hubungi tim melalui email,
+                telepon, atau WhatsApp selama jam operasional.
               </p>
             </div>
           </div>
-        </StyledCard>
+        </div>
       </div>
 
-      {/* Team Section */}
-      <StyledCard>
-        <h2 className="text-2xl font-semibold text-teal-300 mb-6 p-6 pt-6 pb-2">
-          Tim Kami
-        </h2>
-
-        <div className="p-6 pt-2">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {teamMembers.map((member, index) => (
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="mb-5 text-base font-semibold text-slate-900">Tim Kami</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {teamMembers.map((member, index) => {
+            const initials = member.name
+              .split(" ")
+              .slice(0, 2)
+              .map((n) => n[0])
+              .join("")
+            return (
               <div
                 key={index}
-                className="p-4 rounded-lg border border-teal-300/20 bg-white/5"
+                className="flex items-start gap-3.5 rounded-xl border border-slate-200 bg-slate-50/60 p-4"
               >
-                <h3 className="font-semibold text-white">{member.name}</h3>
-                <p className="text-sm text-teal-300 mb-2">{member.role}</p>
-                <p className="text-gray-300 text-sm">{member.email}</p>
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
+                  {initials}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-semibold text-slate-900">
+                    {member.name}
+                  </h3>
+                  <p className="text-xs font-medium text-emerald-700">
+                    {member.role}
+                  </p>
+                  <p className="mt-1 truncate text-xs text-slate-500">
+                    {member.email}
+                  </p>
+                </div>
               </div>
-            ))}
-          </div>
+            )
+          })}
         </div>
-      </StyledCard>
+      </div>
     </div>
-  );
+  )
 }
