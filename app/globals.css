@@ -112,3 +112,140 @@
 .leaflet-tooltip-pane {
   z-index: 1000 !important;
 }
+
+/* Architectural Motion System for siDesa Landing */
+@keyframes heroMaskUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mistDrift {
+  0% {
+    opacity: 0.25;
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate3d(2.5%, -1.2%, 0) scale(1.06);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+  }
+}
+
+@keyframes scrollDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  30% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translateY(220%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(260%);
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mapRipple {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.9);
+  }
+  75% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+@keyframes dotPop {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-hero-mask-up {
+  animation: heroMaskUp 0.78s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-fade-down {
+  animation: heroFadeDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-mist-drift {
+  animation: mistDrift 18s ease-in-out infinite;
+}
+
+.animate-scroll-drop {
+  animation: scrollDrop 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-panel-reveal {
+  animation: panelReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-map-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mapRipple 2.6s ease-out infinite;
+}
+
+.animate-dot-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-mask-up,
+  .animate-hero-fade-down,
+  .animate-mist-drift,
+  .animate-scroll-drop,
+  .animate-panel-reveal,
+  .animate-map-ripple,
+  .animate-dot-pop {
+    animation: none !important;
+  }
+}

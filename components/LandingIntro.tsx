@@ -239,6 +239,36 @@ function useInViewReveal(rootRef: React.RefObject<HTMLDivElement | null>) {
   return { targetRef, visible }
 }
 
+function useCountUp(target: number, active: boolean, durationMs = 1100): number {
+  const [value, setValue] = useState(0)
+
+  useEffect(() => {
+    if (!active) return
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setValue(target)
+      return
+    }
+
+    let rafId = 0
+    const start = performance.now()
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / durationMs)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setValue(Math.round(target * eased))
+      if (progress < 1) {
+        rafId = requestAnimationFrame(tick)
+      }
+    }
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [target, active, durationMs])
+
+  return value
+}
+
 export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
   const [activeGroup, setActiveGroup] = useState<DimensionGroup>("all")
   const [activeArchetype, setActiveArchetype] = useState<ArchetypeId>("mandiri")
@@ -246,10 +276,17 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
 
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const heroBgRef = useRef<HTMLImageElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
+  const heroMotionRef = useRef({ scale: 1.02, tx: 0, ty: 0 })
 
   const tentangReveal = useInViewReveal(scrollContainerRef)
   const dimensiReveal = useInViewReveal(scrollContainerRef)
   const pipelineReveal = useInViewReveal(scrollContainerRef)
+  const footerReveal = useInViewReveal(scrollContainerRef)
+
+  const countDesa = useCountUp(8494, tentangReveal.visible, 1250)
+  const countKab = useCountUp(38, tentangReveal.visible, 950)
+  const countDim = useCountUp(6, tentangReveal.visible, 800)
 
   const visibleDimensions =
     activeGroup === "all"
@@ -261,13 +298,49 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
   const currentPipeline =
     PIPELINE_STEPS.find((p) => p.id === activePipeline) ?? PIPELINE_STEPS[0]
 
+  const applyHeroTransform = () => {
+    const heroImg = heroBgRef.current
+    if (!heroImg) return
+    const { scale, tx, ty } = heroMotionRef.current
+    heroImg.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`
+  }
+
   const handleScroll = () => {
     const scroller = scrollContainerRef.current
-    const heroImg = heroBgRef.current
-    if (!scroller || !heroImg) return
+    if (!scroller) return
     const vh = scroller.clientHeight || 800
-    const progress = Math.min(1, Math.max(0, scroller.scrollTop / vh))
-    heroImg.style.transform = `scale(${1 + progress * 0.06})`
+    const heroProgress = Math.min(1, Math.max(0, scroller.scrollTop / vh))
+    heroMotionRef.current.scale = 1.02 + heroProgress * 0.07
+    applyHeroTransform()
+
+    if (progressBarRef.current) {
+      const maxScroll = scroller.scrollHeight - scroller.clientHeight
+      const ratio =
+        maxScroll > 0 ? Math.min(1, Math.max(0, scroller.scrollTop / maxScroll)) : 0
+      progressBarRef.current.style.transform = `scaleX(${ratio})`
+    }
+  }
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return
+    }
+    const rect = e.currentTarget.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const nx = (e.clientX / rect.width - 0.5) * 2
+    const ny = (e.clientY / rect.height - 0.5) * 2
+    heroMotionRef.current.tx = -nx * 10
+    heroMotionRef.current.ty = -ny * 7
+    applyHeroTransform()
+  }
+
+  const handleHeroMouseLeave = () => {
+    heroMotionRef.current.tx = 0
+    heroMotionRef.current.ty = 0
+    applyHeroTransform()
   }
 
   return (
@@ -276,13 +349,36 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
       onScroll={handleScroll}
       className="h-screen w-full overflow-y-auto scroll-smooth bg-[#F6F4EF] text-[#141A17] selection:bg-[#1F4D3A] selection:text-[#F6F4EF]"
     >
-      {/* Section 1: Full-Bleed Architectural Hero ("House" Aesthetic) */}
-      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#0E1511]">
+      {/* Top Reading Progress Hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent"
+      >
+        <div
+          ref={progressBarRef}
+          style={{ transform: "scaleX(0)" }}
+          className="h-full origin-left bg-[#34D399] transition-transform duration-75 ease-out"
+        />
+      </div>
+
+      {/* Section 1: Full-Bleed Architectural Hero ("House" Aesthetic + Choreographed Motion) */}
+      <section
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
+        className="relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#0E1511]"
+      >
         <img
           ref={heroBgRef}
           src="/images/landing-sidesa-hills.jpg"
           alt="Lanskap perbukitan berkabut dan lembah hijau pedesaan Jawa Timur"
-          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-150 ease-out will-change-transform"
+          style={{ transform: "translate3d(0px, 0px, 0) scale(1.02)" }}
+          className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-300 ease-out will-change-transform"
+        />
+
+        {/* Delicate Drifting Atmospheric Mist Layer */}
+        <div
+          aria-hidden="true"
+          className="animate-mist-drift pointer-events-none absolute -inset-12 bg-[radial-gradient(ellipse_at_68%_32%,rgba(244,241,234,0.18)_0%,rgba(200,211,204,0.06)_42%,transparent_72%)] blur-2xl will-change-transform"
         />
 
         {/* Directional Atmospheric Scrims */}
@@ -300,7 +396,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
         />
 
         {/* 3-Zone Transparent Floating Overlay Navbar */}
-        <header className="relative z-20 mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 py-6 sm:px-10">
+        <header className="animate-hero-fade-down relative z-20 mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 py-6 sm:px-10">
           <button
             type="button"
             onClick={() => onEnterDashboard("overview")}
@@ -352,39 +448,57 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
           <button
             type="button"
             onClick={() => onEnterDashboard("overview")}
-            className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#F4F1EA] px-5 text-xs font-semibold text-[#141A17] transition-colors hover:bg-white"
+            className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#F4F1EA] px-5 text-xs font-semibold text-[#141A17] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
           >
             Masuk Dashboard
           </button>
         </header>
 
-        {/* Left-Third Asymmetric Editorial Copy Column */}
+        {/* Left-Third Asymmetric Choreographed Copy Column */}
         <div className="relative z-20 mx-auto my-auto w-full max-w-[1320px] px-6 py-12 sm:px-10">
           <div className="max-w-[560px]">
-            <span className="inline-flex items-center rounded-full border border-white/20 bg-[#121C18]/65 px-3.5 py-1 text-[10px] font-medium tracking-[0.14em] text-[#F4F1EA] uppercase backdrop-blur-md">
+            <span
+              style={{ animationDelay: "120ms" }}
+              className="animate-hero-mask-up inline-flex items-center rounded-full border border-white/20 bg-[#121C18]/65 px-3.5 py-1 text-[10px] font-medium tracking-[0.14em] text-[#F4F1EA] uppercase backdrop-blur-md"
+            >
               JAWA TIMUR · 8.494 DESA
             </span>
 
             <h1 className="mt-5 text-4xl font-medium tracking-[-0.025em] leading-[1.08] text-white sm:text-5xl lg:text-[60px]">
-              Tipologi Desa Jawa Timur,
-              <br />
-              Dalam Satu Peta.
+              <span
+                style={{ animationDelay: "220ms" }}
+                className="animate-hero-mask-up block"
+              >
+                Tipologi Desa Jawa Timur,
+              </span>
+              <span
+                style={{ animationDelay: "340ms" }}
+                className="animate-hero-mask-up block"
+              >
+                Dalam Satu Peta.
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-[44ch] text-sm leading-[1.62] text-[#F4F1EA]/90 sm:text-[15px]">
+            <p
+              style={{ animationDelay: "460ms" }}
+              className="animate-hero-mask-up mt-5 max-w-[44ch] text-sm leading-[1.62] text-[#F4F1EA]/90 sm:text-[15px]"
+            >
               Telusuri delapan ribu desa dari lereng hingga pesisir—dipetakan
               melalui enam dimensi pembangunan, klasterisasi K-Means, dan
               analitik spasial.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div
+              style={{ animationDelay: "560ms" }}
+              className="animate-hero-mask-up mt-8 flex flex-wrap items-center gap-5"
+            >
               <button
                 type="button"
                 onClick={() => onEnterDashboard("overview")}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F4F1EA] px-6 py-3 text-sm font-semibold text-[#141A17] transition-colors hover:bg-white"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#F4F1EA] px-6 py-3 text-sm font-semibold text-[#141A17] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
               >
                 <span>Masuk ke Dashboard</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
 
               <button
@@ -398,14 +512,20 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
           </div>
         </div>
 
-        {/* Centered Bottom Scroll Cue */}
-        <div className="relative z-20 flex justify-center pb-7">
+        {/* Centered Bottom Animated Scroll Cue */}
+        <div className="relative z-20 flex flex-col items-center gap-2 pb-6">
           <a
             href="#tentang"
             className="text-[10px] font-medium tracking-[0.22em] text-[#F4F1EA]/85 uppercase transition-colors hover:text-white"
           >
             GULIR UNTUK MEMULAI
           </a>
+          <span
+            aria-hidden="true"
+            className="relative h-7 w-px overflow-hidden bg-white/25"
+          >
+            <span className="animate-scroll-drop absolute inset-x-0 top-0 h-3 w-full bg-[#34D399]" />
+          </span>
         </div>
       </section>
 
@@ -420,7 +540,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
           }`}
         >
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            {/* Left Editorial Narrative & Compact 2x2 Tabular Stats */}
+            {/* Left Editorial Narrative & Count-Up 2x2 Tabular Stats */}
             <div className="lg:col-span-5">
               <p className="font-mono text-[11px] tracking-[0.14em] text-[#4A554F] uppercase">
                 TENTANG SIDESA
@@ -448,9 +568,18 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
 
               <div className="mt-9 grid grid-cols-2 divide-y divide-[#141A17]/12 border-y border-[#141A17]/12">
                 {[
-                  { value: "8.494", label: "Desa Terpetakan" },
-                  { value: "38", label: "Kabupaten & Kota" },
-                  { value: "6", label: "Dimensi Pembangunan" },
+                  {
+                    value: countDesa.toLocaleString("id-ID"),
+                    label: "Desa Terpetakan",
+                  },
+                  {
+                    value: countKab.toString(),
+                    label: "Kabupaten & Kota",
+                  },
+                  {
+                    value: countDim.toString(),
+                    label: "Dimensi Pembangunan",
+                  },
                   { value: "K-Means", label: "Clustering + PCA" },
                 ].map((stat, i) => (
                   <div
@@ -482,27 +611,35 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                       DISTRIBUSI KLASTER JAWA TIMUR
                     </p>
                     <p className="mt-2 font-mono text-4xl font-medium tracking-tight text-white tabular-nums">
-                      8.494
+                      {countDesa.toLocaleString("id-ID")}
                     </p>
                     <p className="mt-0.5 text-xs text-[#C8D3CC]">
                       Desa dikelompokkan ke dalam 3 tipologi utama
                     </p>
                   </div>
 
-                  {/* 3-Segment Cluster Bar */}
+                  {/* Animated 3-Segment Cluster Bar */}
                   <div className="mt-6">
                     <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
-                        style={{ width: "49.7%" }}
-                        className="h-full bg-[#34D399]"
+                        style={{
+                          width: tentangReveal.visible ? "49.7%" : "0%",
+                        }}
+                        className="h-full bg-[#34D399] transition-[width] duration-1000 ease-out"
                       />
                       <div
-                        style={{ width: "36.1%" }}
-                        className="h-full bg-[#D99B52]"
+                        style={{
+                          width: tentangReveal.visible ? "36.1%" : "0%",
+                          transitionDelay: "150ms",
+                        }}
+                        className="h-full bg-[#D99B52] transition-[width] duration-1000 ease-out"
                       />
                       <div
-                        style={{ width: "14.2%" }}
-                        className="h-full bg-[#94A3B8]"
+                        style={{
+                          width: tentangReveal.visible ? "14.2%" : "0%",
+                          transitionDelay: "300ms",
+                        }}
+                        className="h-full bg-[#94A3B8] transition-[width] duration-1000 ease-out"
                       />
                     </div>
                     <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-[#C8D3CC]">
@@ -523,11 +660,11 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                 </div>
 
                 {/* Editorial Rural Photograph Tile */}
-                <div className="relative min-h-[185px] overflow-hidden rounded-2xl border border-[#141A17]/10 bg-[#122019] sm:col-span-6">
+                <div className="group relative min-h-[185px] overflow-hidden rounded-2xl border border-[#141A17]/10 bg-[#122019] sm:col-span-6">
                   <img
                     src="/images/desa-terasering-pagi.jpg"
                     alt="Terasering pedesaan Jawa Timur pada pagi hari"
-                    className="h-full w-full object-cover object-center"
+                    className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div
                     aria-hidden="true"
@@ -575,7 +712,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => setActiveArchetype(arch.id)}
-                          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                             isActive
                               ? "bg-[#141A17] text-[#F6F4EF]"
                               : "bg-[#F6F4EF] text-[#3A443F] hover:bg-[#E6E2D8] hover:text-[#141A17]"
@@ -602,14 +739,17 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                         <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-[#ECE8DF]">
                           <div
                             style={{ width: `${item.value}%` }}
-                            className="h-full rounded-full bg-[#1F4D3A] transition-all duration-500 ease-out"
+                            className="h-full rounded-full bg-[#1F4D3A] transition-[width] duration-500 ease-out"
                           />
                         </div>
                       </div>
                     ))}
                   </div>
 
-                  <p className="mt-4 border-t border-[#141A17]/10 pt-3.5 text-xs leading-relaxed text-[#3A443F] sm:text-sm">
+                  <p
+                    key={activeArchetype}
+                    className="animate-panel-reveal mt-4 border-t border-[#141A17]/10 pt-3.5 text-xs leading-relaxed text-[#3A443F] sm:text-sm"
+                  >
                     {currentArchetype.summary}
                   </p>
                 </div>
@@ -656,7 +796,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveGroup(tab.id)}
-                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors sm:text-[13px] ${
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 sm:text-[13px] ${
                       isActive
                         ? "bg-[#141A17] text-[#F6F4EF]"
                         : "text-[#4A554F] hover:text-[#141A17]"
@@ -674,10 +814,11 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
               const isFeatured = activeGroup === "all" && idx === 0
               return (
                 <button
-                  key={dim.id}
+                  key={`${activeGroup}-${dim.id}`}
                   type="button"
                   onClick={() => onEnterDashboard(dim.id)}
-                  className={`group flex flex-col text-left focus:outline-none ${
+                  style={{ animationDelay: `${idx * 70}ms` }}
+                  className={`animate-panel-reveal group flex flex-col text-left focus:outline-none ${
                     isFeatured ? "sm:col-span-2 lg:col-span-2" : ""
                   }`}
                 >
@@ -711,7 +852,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                     <h3 className="text-[17px] font-semibold tracking-tight text-[#141A17] transition-colors group-hover:text-[#1F4D3A]">
                       {dim.title}
                     </h3>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#4A554F] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1F4D3A]" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-[#4A554F] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1F4D3A]" />
                   </div>
 
                   <span className="mt-1.5 block h-px w-0 bg-[#1F4D3A] transition-all duration-300 group-hover:w-full" />
@@ -766,7 +907,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                       key={step.id}
                       type="button"
                       onClick={() => setActivePipeline(step.id)}
-                      className={`flex w-full items-start gap-4 px-4 py-4 text-left transition-colors ${
+                      className={`flex w-full items-start gap-4 px-4 py-4 text-left transition-all duration-200 ${
                         isActive
                           ? "border-l-2 border-[#F4F1EA] bg-white/[0.06]"
                           : "border-l-2 border-transparent hover:bg-white/[0.03]"
@@ -808,8 +949,8 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                 </span>
               </div>
 
-              {/* Dynamic Preview Canvas */}
-              <div className="p-5 sm:p-6">
+              {/* Dynamic Animated Preview Canvas */}
+              <div key={activePipeline} className="animate-panel-reveal p-5 sm:p-6">
                 {activePipeline === "peta" && (
                   <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0E1511] p-5">
                     <img
@@ -832,6 +973,26 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                             fill="rgba(52, 211, 153, 0.1)"
                             stroke="rgba(52, 211, 153, 0.4)"
                             strokeWidth="1.2"
+                          />
+                          {/* Expanding pulse ripples on primary cluster hubs */}
+                          <circle
+                            cx="118"
+                            cy="68"
+                            r="6"
+                            fill="none"
+                            stroke="#34D399"
+                            strokeWidth="1.2"
+                            className="animate-map-ripple"
+                          />
+                          <circle
+                            cx="206"
+                            cy="62"
+                            r="6"
+                            fill="none"
+                            stroke="#D99B52"
+                            strokeWidth="1.2"
+                            style={{ animationDelay: "900ms" }}
+                            className="animate-map-ripple"
                           />
                           <circle cx="52" cy="76" r="4" fill="#34D399" />
                           <circle cx="88" cy="64" r="4.5" fill="#D99B52" />
@@ -914,6 +1075,8 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                           cy={cy}
                           r="4.5"
                           fill="#34D399"
+                          style={{ animationDelay: `${idx * 45}ms` }}
+                          className="animate-dot-pop"
                         />
                       ))}
                       {[
@@ -930,6 +1093,8 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                           cy={cy}
                           r="4.5"
                           fill="#D99B52"
+                          style={{ animationDelay: `${180 + idx * 45}ms` }}
+                          className="animate-dot-pop"
                         />
                       ))}
                       {[
@@ -945,6 +1110,8 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                           cy={cy}
                           r="4.5"
                           fill="#94A3B8"
+                          style={{ animationDelay: `${340 + idx * 45}ms` }}
+                          className="animate-dot-pop"
                         />
                       ))}
                     </svg>
@@ -980,10 +1147,11 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                           klaster: "Klaster 1",
                           skor: "69,8",
                         },
-                      ].map((row) => (
+                      ].map((row, idx) => (
                         <div
                           key={row.desa}
-                          className="flex items-center justify-between px-4 py-3 text-[#F4F1EA]"
+                          style={{ animationDelay: `${idx * 70}ms` }}
+                          className="animate-panel-reveal flex items-center justify-between px-4 py-3 text-[#F4F1EA]"
                         >
                           <div>
                             <p className="font-medium text-white">{row.desa}</p>
@@ -1007,10 +1175,13 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
 
                 {activePipeline === "ai" && (
                   <div className="space-y-3 rounded-xl border border-white/10 bg-[#0E1511] p-5 text-xs sm:text-sm">
-                    <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-white/10 px-4 py-2.5 text-[#F4F1EA]">
+                    <div className="animate-panel-reveal ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-white/10 px-4 py-2.5 text-[#F4F1EA]">
                       Kabupaten mana yang memiliki klaster prioritas infrastruktur tertinggi?
                     </div>
-                    <div className="max-w-[90%] rounded-2xl rounded-bl-sm border border-[#34D399]/30 bg-[#122019] px-4 py-3 text-[#F4F1EA]">
+                    <div
+                      style={{ animationDelay: "120ms" }}
+                      className="animate-panel-reveal max-w-[90%] rounded-2xl rounded-bl-sm border border-[#34D399]/30 bg-[#122019] px-4 py-3 text-[#F4F1EA]"
+                    >
                       <p className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.1em] text-[#34D399] uppercase">
                         <Sparkles className="h-3 w-3" />
                         ASISTEN AI SIDESA
@@ -1033,7 +1204,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                 <button
                   type="button"
                   onClick={() => onEnterDashboard(currentPipeline.page)}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F4F1EA] px-4 py-2 text-xs font-semibold text-[#141A17] transition-colors hover:bg-white"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#F4F1EA] px-4 py-2 text-xs font-semibold text-[#141A17] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
                 >
                   <span>{currentPipeline.ctaLabel}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1057,7 +1228,14 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
             className="absolute inset-0 bg-gradient-to-b from-[#0B110E]/90 via-[#0E1813]/75 to-[#0B110E]/95"
           />
 
-          <div className="relative z-10 mx-auto max-w-[1320px] px-6 text-center sm:px-10">
+          <div
+            ref={footerReveal.targetRef}
+            className={`relative z-10 mx-auto max-w-[1320px] px-6 text-center transition-all duration-700 ease-out sm:px-10 ${
+              footerReveal.visible
+                ? "translate-y-0 opacity-100"
+                : "translate-y-5 opacity-0"
+            }`}
+          >
             <p className="font-mono text-[11px] tracking-[0.14em] text-[#C8D3CC] uppercase">
               MULAI EKSPLORASI
             </p>
@@ -1072,10 +1250,10 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
               <button
                 type="button"
                 onClick={() => onEnterDashboard("overview")}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F4F1EA] px-7 py-3.5 text-sm font-semibold text-[#141A17] transition-colors hover:bg-white"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#F4F1EA] px-7 py-3.5 text-sm font-semibold text-[#141A17] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
               >
                 <span>Buka Dashboard siDesa</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </div>
           </div>
