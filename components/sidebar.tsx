@@ -9,6 +9,7 @@ import {
   GitBranch,
   GraduationCap,
   HeartPulse,
+  Home,
   LayoutDashboard,
   Leaf,
   PanelLeftClose,
@@ -24,6 +25,7 @@ interface SidebarProps {
   setActivePage: (page: string) => void
   isOpen: boolean
   setIsOpen: (open: boolean) => void
+  onBackToIntro?: () => void
 }
 
 const MENU_GROUPS = [
@@ -61,6 +63,7 @@ export default function Sidebar({
   setActivePage,
   isOpen,
   setIsOpen,
+  onBackToIntro,
 }: SidebarProps) {
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({})
 
@@ -87,7 +90,12 @@ export default function Sidebar({
       >
         {/* Brand Header */}
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 px-4">
-          <div className={`flex items-center gap-3 ${!isOpen ? "md:mx-auto" : ""}`}>
+          <button
+            type="button"
+            onClick={onBackToIntro}
+            title="Kembali ke Halaman Awal"
+            className={`flex items-center gap-3 text-left transition-opacity hover:opacity-85 ${!isOpen ? "md:mx-auto" : ""}`}
+          >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50 p-1.5">
               <img
                 src="/logo/LOGO.png"
@@ -100,12 +108,12 @@ export default function Sidebar({
                 <p className="text-sm font-bold tracking-tight text-slate-900">
                   siDesa
                 </p>
-                <p className="truncate text-[11px] font-medium text-slate-500">
+                <p className="truncate text-[11px] font-medium text-slate-600">
                   Jawa Timur Analytics
                 </p>
               </div>
             )}
-          </div>
+          </button>
 
           {isOpen && (
             <button
@@ -146,6 +154,26 @@ export default function Sidebar({
 
         {/* Navigation Groups */}
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+          {onBackToIntro && (
+            <button
+              type="button"
+              title={!isOpen ? "Halaman Awal" : undefined}
+              onClick={() => {
+                onBackToIntro()
+                if (window.innerWidth < 768) setIsOpen(false)
+              }}
+              className={`group flex w-full items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 ${
+                !isOpen ? "justify-center px-0" : ""
+              }`}
+            >
+              <Home
+                className="h-4 w-4 shrink-0 text-emerald-600"
+                strokeWidth={1.85}
+              />
+              {isOpen && <span className="truncate">Halaman Awal</span>}
+            </button>
+          )}
+
           {MENU_GROUPS.map((group) => {
             const isCollapsed = collapsedGroups[group.id]
             return (
@@ -154,7 +182,7 @@ export default function Sidebar({
                   <button
                     type="button"
                     onClick={() => toggleGroup(group.id)}
-                    className="mb-1.5 flex w-full items-center justify-between px-2.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase transition-colors hover:text-slate-700"
+                    className="mb-1.5 flex w-full items-center justify-between px-2.5 text-[11px] font-semibold tracking-wider text-slate-600 uppercase transition-colors hover:text-slate-900"
                   >
                     <span>{group.label}</span>
                     <ChevronRight
@@ -192,7 +220,7 @@ export default function Sidebar({
                             className={`h-4 w-4 shrink-0 ${
                               isActive
                                 ? "text-emerald-600"
-                                : "text-slate-400 group-hover:text-slate-700"
+                                : "text-slate-500 group-hover:text-slate-800"
                             }`}
                             strokeWidth={1.85}
                           />

@@ -86,7 +86,7 @@ export default function Metodologi() {
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
                   <Icon className="h-5 w-5" strokeWidth={1.75} />
                 </span>
-                <span className="font-mono text-xs font-semibold text-slate-400">
+                <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-xs font-semibold text-emerald-700">
                   0{idx + 1}
                 </span>
               </div>

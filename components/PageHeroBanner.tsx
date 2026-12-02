@@ -39,7 +39,7 @@ export default function PageHeroBanner({
         />
 
         {/* Editorial slate scrim for crisp typography contrast */}
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/78 to-slate-950/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-slate-950/20" />
 
         <div
@@ -72,7 +72,7 @@ export default function PageHeroBanner({
                 {meta.map((item) => (
                   <span
                     key={item}
-                    className="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-slate-100 backdrop-blur-sm"
+                    className="rounded-lg border border-white/25 bg-slate-950/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm"
                   >
                     {item}
                   </span>

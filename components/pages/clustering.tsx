@@ -167,17 +167,18 @@ export default function Clustering() {
       <text
         x={x}
         y={y}
-        fill="#ffff"
+        fill="#0f172a"
         textAnchor={anchor}
         dominantBaseline="central"
-        fontSize={12}
+        fontSize={11}
+        fontWeight="600"
       >
         {lines.map((line: string, i: number) => (
           <tspan key={i} x={x} dy={i === 0 ? 0 : "1em"}>
             {line}
           </tspan>
         ))}
-        <tspan x={x} dy="1em" fontWeight="bold">
+        <tspan x={x} dy="1em" fontWeight="bold" fill="#059669">
           {`${(percent * 100).toFixed(0)}%`}
         </tspan>
       </text>
@@ -381,7 +382,7 @@ export default function Clustering() {
               }}
             >
               {clusterFilterList.map((cls) => (
-                <option key={cls} value={cls} style={{ background: "#1a3a32" }}>
+                <option key={cls} value={cls} style={{ background: "#ffffff", color: "#0f172a" }}>
                   {cls}
                 </option>
               ))}
@@ -392,35 +393,35 @@ export default function Clustering() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-gradient-to-br from-[#06b6d4] to-[#22d3ee] rounded-xl p-6 text-slate-900 shadow-lg">
-          <p className="text-sm opacity-90">Jumlah Cluster</p>
-          <p className="text-4xl font-bold mt-2">{uniqueClusters.length || "-"}</p>
-          <p className="text-xs mt-1 opacity-75">Kategori pengelompokan</p>
+        <div className="rounded-xl border border-slate-200 border-t-4 border-t-cyan-600 bg-white p-6 text-slate-900 shadow-sm">
+          <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase">Jumlah Cluster</p>
+          <p className="text-4xl font-bold mt-2 text-slate-900">{uniqueClusters.length || "-"}</p>
+          <p className="text-xs mt-1 text-slate-600">Kategori pengelompokan</p>
         </div>
-        <div className="bg-gradient-to-br from-[#10b981] to-[#34d399] rounded-xl p-6 text-slate-900 shadow-lg">
-          <p className="text-sm opacity-90">Total Desa</p>
-          <p className="text-4xl font-bold mt-2">{chartData.length || "-"}</p>
-          <p className="text-xs mt-1 opacity-75">Dianalisis dalam sistem</p>
+        <div className="rounded-xl border border-slate-200 border-t-4 border-t-emerald-600 bg-white p-6 text-slate-900 shadow-sm">
+          <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase">Total Desa</p>
+          <p className="text-4xl font-bold mt-2 text-slate-900">{chartData.length || "-"}</p>
+          <p className="text-xs mt-1 text-slate-600">Dianalisis dalam sistem</p>
         </div>
-        <div className="bg-gradient-to-br from-[#14b8a6] to-[#5eead4] rounded-xl p-6 text-slate-900 shadow-lg">
-          <p className="text-sm opacity-90">Cluster Terbesar</p>
-          <p className="text-4xl font-bold mt-2">
+        <div className="rounded-xl border border-slate-200 border-t-4 border-t-teal-600 bg-white p-6 text-slate-900 shadow-sm">
+          <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase">Cluster Terbesar</p>
+          <p className="text-4xl font-bold mt-2 text-slate-900">
             {clusterStats.length > 0
               ? `#${clusterStats.reduce((a, b) => (a.value > b.value ? a : b)).name.split(" ")[1]}`
               : "-"}
           </p>
-          <p className="text-xs mt-1 opacity-75">
+          <p className="text-xs mt-1 text-slate-600">
             {clusterStats.length > 0
               ? `${clusterStats.reduce((a, b) => (a.value > b.value ? a : b)).value} desa`
               : ""}
           </p>
         </div>
-        <div className="bg-gradient-to-br from-[#22d3ee] to-[#7dd3fc] rounded-xl p-6 text-slate-900 shadow-lg">
-          <p className="text-sm opacity-90">Status Data</p>
-          <p className="text-2xl font-bold mt-2">
+        <div className="rounded-xl border border-slate-200 border-t-4 border-t-sky-600 bg-white p-6 text-slate-900 shadow-sm">
+          <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase">Status Data</p>
+          <p className="text-2xl font-bold mt-2 text-slate-900">
             {loading ? "⏳ Memuat..." : error ? "❌ Error" : "✅ Siap"}
           </p>
-          <p className="text-xs mt-1 opacity-75">Real-time dari database</p>
+          <p className="text-xs mt-1 text-slate-600">Real-time dari database</p>
         </div>
       </div>
 
@@ -478,11 +479,11 @@ export default function Clustering() {
 
               {chartData.length > 800 && (
                 <span
-                  className="text-xs px-3 py-1 rounded-full font-medium"
+                  className="text-xs px-3 py-1 rounded-full font-semibold"
                   style={{
-                    background: "rgba(234, 179, 8, 0.15)",
-                    color: "#facc15",
-                    border: "1px solid rgba(234, 179, 8, 0.3)",
+                    background: "#fef3c7",
+                    color: "#92400e",
+                    border: "1px solid #fcd34d",
                   }}
                 >
                   Menampilkan {sampledData.length} sample
@@ -681,7 +682,7 @@ export default function Clustering() {
                         cx="50%"
                         cy="50%"
                         labelLine={false}
-                        outerRadius={100}
+                        outerRadius={82}
                         dataKey="value"
                         label={renderCustomLabel}
                       >

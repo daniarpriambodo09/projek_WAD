@@ -89,12 +89,14 @@ interface DashboardProps {
   activePage: string
   setActivePage: (page: string) => void
   onOpenMobileSidebar: () => void
+  onBackToIntro?: () => void
 }
 
 export default function Dashboard({
   activePage,
   setActivePage,
   onOpenMobileSidebar,
+  onBackToIntro,
 }: DashboardProps) {
   const renderPage = () => {
     switch (activePage) {
@@ -135,6 +137,7 @@ export default function Dashboard({
         activePage={activePage}
         setActivePage={setActivePage}
         onOpenMobileSidebar={onOpenMobileSidebar}
+        onBackToIntro={onBackToIntro}
       />
 
       <main className="relative z-10 flex-1 overflow-y-auto">

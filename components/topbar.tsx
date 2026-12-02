@@ -6,6 +6,7 @@ interface TopbarProps {
   activePage: string
   setActivePage: (page: string) => void
   onOpenMobileSidebar: () => void
+  onBackToIntro?: () => void
 }
 
 const PAGE_META: Record<string, { group: string; title: string }> = {
@@ -26,6 +27,7 @@ export default function Topbar({
   activePage,
   setActivePage,
   onOpenMobileSidebar,
+  onBackToIntro,
 }: TopbarProps) {
   const meta = PAGE_META[activePage] ?? { group: "Dashboard", title: "Overview" }
 
@@ -46,7 +48,18 @@ export default function Topbar({
           aria-label="Breadcrumb"
           className="flex min-w-0 items-center gap-1.5 text-xs sm:text-sm"
         >
-          <span className="font-semibold text-slate-900">siDesa</span>
+          {onBackToIntro ? (
+            <button
+              type="button"
+              onClick={onBackToIntro}
+              title="Kembali ke Halaman Awal"
+              className="font-semibold text-slate-900 transition-colors hover:text-emerald-700"
+            >
+              siDesa
+            </button>
+          ) : (
+            <span className="font-semibold text-slate-900">siDesa</span>
+          )}
           <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
           <span className="hidden truncate text-slate-500 sm:inline">
             {meta.group}
