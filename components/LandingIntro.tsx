@@ -835,9 +835,14 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`mt-10 grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 ${
+              activeGroup === "all" ? "lg:grid-cols-3" : "lg:grid-cols-2"
+            }`}
+          >
             {visibleDimensions.map((dim, idx) => {
-              const isFeatured = activeGroup === "all" && idx === 0
+              const isWide =
+                activeGroup === "all" && (idx === 0 || idx === 3 || idx === 4)
               return (
                 <button
                   key={`${activeGroup}-${dim.id}`}
@@ -845,14 +850,14 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                   onClick={() => onEnterDashboard(dim.id)}
                   style={{ animationDelay: `${idx * 70}ms` }}
                   className={`animate-panel-reveal group flex flex-col text-left focus:outline-none ${
-                    isFeatured ? "sm:col-span-2 lg:col-span-2" : ""
+                    isWide ? "lg:col-span-2" : ""
                   }`}
                 >
                   <div
                     className={`relative w-full overflow-hidden rounded-2xl border border-[#141A17]/10 bg-[#E6E2D8] ${
-                      isFeatured
-                        ? "aspect-[16/10] lg:aspect-[21/9]"
-                        : "aspect-[16/10]"
+                      activeGroup === "all"
+                        ? "h-[220px] sm:h-[235px] lg:h-[270px]"
+                        : "h-[220px] sm:h-[250px] lg:h-[300px]"
                     }`}
                   >
                     <img
