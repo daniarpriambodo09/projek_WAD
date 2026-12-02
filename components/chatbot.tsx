@@ -18,7 +18,7 @@ export default function Chatbot() {
     {
       role: "assistant",
       content:
-        "Halo! Saya adalah AI Assistant siDesa. Tanyakan apa saja tentang data desa, analisis, atau insights yang Anda butuhkan.",
+        "Halo! Saya adalah AI Assistant SiDesa. Tanyakan apa saja tentang data desa, analisis, atau insights yang Anda butuhkan.",
       timestamp: new Date(),
     },
   ])
@@ -210,7 +210,7 @@ export default function Chatbot() {
         const cs = visibleDataSummary.cluster_stats;
 
         if (cs.miskin_ekstrem) {
-          contextStr += `- Analisis Kluster 'Desa Miskin Ekstrem':\n`;
+          contextStr += `- Analisis Klaster 'Desa Miskin Ekstrem':\n`;
           contextStr += `  • Jumlah Desa: ${cs.miskin_ekstrem.count}\n`;
           contextStr += `  • Rata-rata Skor Fasilitas: ${cs.miskin_ekstrem.rata_rata_skor.fasilitas}\n`;
           contextStr += `  • Rata-rata Skor Tenaga Kesehatan: ${cs.miskin_ekstrem.rata_rata_skor.tenaga_kesehatan}\n`;
@@ -219,13 +219,13 @@ export default function Chatbot() {
         }
 
         if (cs.subsisten) {
-          contextStr += `- Analisis Kluster 'Desa Subsisten Pertanian':\n`;
+          contextStr += `- Analisis Klaster 'Desa Subsisten Pertanian':\n`;
           contextStr += `  • Jumlah Desa: ${cs.subsisten.count}\n`;
           contextStr += `  • Rata-rata Skor Fasilitas: ${cs.subsisten.rata_rata_skor.fasilitas}\n`;
           contextStr += `  • Rata-rata Skor Tenaga Kesehatan: ${cs.subsisten.rata_rata_skor.tenaga_kesehatan}\n`;
         }
 
-        // Tambahkan kondisi serupa untuk kluster lain jika diperlukan
+        // Tambahkan kondisi serupa untuk klaster lain jika diperlukan
       }
 
       // === DESA TERBAIK & TERBURUK ===
@@ -234,78 +234,78 @@ export default function Chatbot() {
           const d = visibleDataSummary.desa_dengan_infrastruktur_terburuk;
           contextStr += `- Desa dengan infrastruktur terburuk: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Listrik=${d.skor_listrik}, Sanitasi=${d.skor_sanitasi}, Air=${d.skor_air}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         }
         if (visibleDataSummary.desa_dengan_infrastruktur_terbaik) {
           const d = visibleDataSummary.desa_dengan_infrastruktur_terbaik;
           contextStr += `- Desa dengan infrastruktur terbaik: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Listrik=${d.skor_listrik}, Sanitasi=${d.skor_sanitasi}, Air=${d.skor_air}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         }
       } else if (isKesehatan) {
         if (visibleDataSummary.desa_dengan_kesehatan_terburuk) {
           const d = visibleDataSummary.desa_dengan_kesehatan_terburuk;
           contextStr += `- Desa dengan kesehatan terburuk: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Fasilitas=${d.skor_fasilitas}, Tenaga=${d.skor_tenaga_kesehatan}, Gizi=${d.skor_gizi}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         }
         if (visibleDataSummary.desa_dengan_kesehatan_terbaik) {
           const d = visibleDataSummary.desa_dengan_kesehatan_terbaik;
           contextStr += `- Desa dengan kesehatan terbaik: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Fasilitas=${d.skor_fasilitas}, Tenaga=${d.skor_tenaga_kesehatan}, Gizi=${d.skor_gizi}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         } 
       } else if (isPendidikan) {
         if (visibleDataSummary.desa_dengan_pendidikan_terburuk) {
           const d = visibleDataSummary.desa_dengan_pendidikan_terburuk;
           contextStr += `- Desa dengan pendidikan terburuk: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Total=${d.skor_pendidikan_total}, Literasi=${d.skor_literasi}, SD=${d.skor_sd}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         }
         if (visibleDataSummary.desa_dengan_pendidikan_terbaik) {
           const d = visibleDataSummary.desa_dengan_pendidikan_terbaik;
           contextStr += `- Desa dengan pendidikan terbaik: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Total=${d.skor_pendidikan_total}, Literasi=${d.skor_literasi}, SD=${d.skor_sd}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         }
       } else if (isLingkungan) {
         if (visibleDataSummary.desa_dengan_lingkungan_terburuk) {
           const d = visibleDataSummary.desa_dengan_lingkungan_terburuk;
           contextStr += `- Desa dengan lingkungan terburuk: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Sampah=${d.skor_pengelolaan_sampah}, Kualitas=${d.skor_kualitas_lingkungan}, Total=${d.skor_lingkungan_total}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         }
         if (visibleDataSummary.desa_dengan_lingkungan_terbaik) {
           const d = visibleDataSummary.desa_dengan_lingkungan_terbaik;
           contextStr += `- Desa dengan lingkungan terbaik: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
           contextStr += `  • Skor: Sampah=${d.skor_pengelolaan_sampah}, Kualitas=${d.skor_kualitas_lingkungan}, Total=${d.skor_lingkungan_total}\n`;
-          contextStr += `  • Kluster: ${d.label_kluster}\n`;
+          contextStr += `  • Klaster: ${d.label_kluster}\n`;
         }
       } else if (isEkonomi) {
           if (visibleDataSummary.desa_dengan_ekonomi_terburuk) {
             const d = visibleDataSummary.desa_dengan_ekonomi_terburuk;
             contextStr += `- Desa dengan ekonomi terburuk: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
             contextStr += `  • Skor: Kesejahteraan=${d.skor_kesejahteraan}, BUMDES=${d.skor_bumdes}, Total=${d.skor_ekonomi_total}\n`;
-            contextStr += `  • Kluster: ${d.label_kluster}\n`;
+            contextStr += `  • Klaster: ${d.label_kluster}\n`;
           }
           if (visibleDataSummary.desa_dengan_ekonomi_terbaik) {
             const d = visibleDataSummary.desa_dengan_ekonomi_terbaik;
             contextStr += `- Desa dengan ekonomi terbaik: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
             contextStr += `  • Skor: Kesejahteraan=${d.skor_kesejahteraan}, BUMDES=${d.skor_bumdes}, Total=${d.skor_ekonomi_total}\n`;
-            contextStr += `  • Kluster: ${d.label_kluster}\n`;
+            contextStr += `  • Klaster: ${d.label_kluster}\n`;
           }
       } else if (isDigital) {
           if (visibleDataSummary.desa_dengan_digital_terburuk) {
             const d = visibleDataSummary.desa_dengan_digital_terburuk;
             contextStr += `- Desa dengan digital terburuk: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
             contextStr += `  • Sinyal Internet: ${d.sinyal_internet}%, Warnet: ${d.warnet}, Komputer: ${d.komputer_desa}\n`;
-            contextStr += `  • Kluster: ${d.label_kluster}\n`;
+            contextStr += `  • Klaster: ${d.label_kluster}\n`;
           }
           if (visibleDataSummary.desa_dengan_digital_terbaik) {
             const d = visibleDataSummary.desa_dengan_digital_terbaik;
             contextStr += `- Desa dengan digital terbaik: ${d.nama_desa} (Kec. ${d.nama_kecamatan})\n`;
             contextStr += `  • Sinyal Internet: ${d.sinyal_internet}%, Warnet: ${d.warnet}, Komputer: ${d.komputer_desa}\n`;
-            contextStr += `  • Kluster: ${d.label_kluster}\n`;
+            contextStr += `  • Klaster: ${d.label_kluster}\n`;
           }
       } else if (isTipologi) {
           if (visibleDataSummary.desa_dengan_konektivitas_terburuk) {
@@ -352,9 +352,9 @@ export default function Chatbot() {
         }
       }
 
-      // === DISTRIBUSI KLUSTER (untuk infrastruktur) ===
+      // === DISTRIBUSI KLASTER (untuk infrastruktur) ===
       if (visibleDataSummary.distribusi_kluster_infrastruktur) {
-        contextStr += `- Distribusi Kluster Infrastruktur Desa:\n`;
+        contextStr += `- Distribusi Klaster Infrastruktur Desa:\n`;
         Object.entries(visibleDataSummary.distribusi_kluster_infrastruktur).forEach(([label, count]) => {
           contextStr += `  • ${label}: ${count} desa\n`;
         });
@@ -439,19 +439,27 @@ export default function Chatbot() {
     Instruksi khusus:
     1. Jawab dalam **bahasa Indonesia yang jelas, profesional, dan berbasis data**.
     2. ${kebijakanInstruksi}
-    3. Sertakan **alasan berbasis data** (sebut skor, persentase, atau kluster).
+    3. Sertakan **alasan berbasis data** (sebut skor, persentase, atau klaster).
     4. Hindari rekomendasi umum seperti "tingkatkan infrastruktur" atau "perbaiki layanan kesehatan".
     5. Jika data tidak mencukupi, jawab: "Maaf, data tidak tersedia untuk menjawab pertanyaan tersebut."
     6. Fokus pada **tindakan yang bisa diambil oleh pemerintah daerah** (Pemkab/Pemkem/Pemdes).
     `;
 
     try {
+      const historyPayload = messages
+        .slice(1)
+        .slice(-10)
+        .map((m) => ({
+          role: m.role === "user" ? "user" : "model",
+          text: m.content,
+        }));
+
       const response = await fetch("/api/gemini/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          prompt: fullPrompt, // <-- KIRIM PROMPT LENGKAP, BUKAN HANYA userMessage
-          sendHistory: messages.length > 1,
+          prompt: fullPrompt,
+          history: historyPayload,
         }),
       });
 
@@ -499,7 +507,7 @@ export default function Chatbot() {
           type="button"
           onClick={() => setIsOpen(true)}
           className="fixed right-6 bottom-6 z-40 flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/20 bg-emerald-600 text-white shadow-[0_10px_28px_rgba(5,150,105,0.35)] transition-all hover:bg-emerald-700"
-          title="Buka AI Assistant siDesa"
+          title="Buka AI Assistant SiDesa"
         >
           <MessageSquare className="h-5 w-5" strokeWidth={2} />
         </button>
@@ -515,7 +523,7 @@ export default function Chatbot() {
               </span>
               <div>
                 <h3 className="text-sm font-semibold text-slate-900">
-                  AI Assistant siDesa
+                  AI Assistant SiDesa
                 </h3>
                 <p className="text-[11px] text-slate-500">
                   Analisis Konteks Wilayah

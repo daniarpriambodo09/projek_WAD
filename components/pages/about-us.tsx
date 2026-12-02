@@ -1,13 +1,13 @@
 "use client"
 
 import type React from "react"
-import { Globe, Mail, MapPin, MessageCircle, Phone } from "lucide-react"
+import { ExternalLink, GitBranch, Globe, Mail, MapPin, MessageCircle } from "lucide-react"
 import PageHeroBanner from "@/components/PageHeroBanner"
 
 interface ContactItem {
   icon: React.ElementType
   title: string
-  details: string[]
+  details: { text: string; href?: string }[]
 }
 
 interface TeamMember {
@@ -18,31 +18,50 @@ interface TeamMember {
 
 export default function AboutUs() {
   const whatsappNumber = "6285806940713"
-  const whatsappLink = `https://wa.me/${whatsappNumber}?text=Halo%20siDesa,%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda.`
+  const whatsappLink = `https://wa.me/${whatsappNumber}?text=Halo%20SiDesa,%20saya%20ingin%20bertanya%20tentang%20layanan%20Anda.`
 
   const contactDetails: ContactItem[] = [
     {
       icon: Mail,
-      title: "Email",
-      details: ["info@sidesa.go.id", "support@sidesa.go.id"],
+      title: "Email Tim",
+      details: [
+        {
+          text: "naufalaqil@ds.student.pens.ac.id",
+          href: "mailto:naufalaqil@ds.student.pens.ac.id",
+        },
+        {
+          text: "daniarpriambodo11@ds.student.pens.ac.id",
+          href: "mailto:daniarpriambodo11@ds.student.pens.ac.id",
+        },
+      ],
     },
     {
-      icon: Phone,
-      title: "Telepon",
-      details: ["+62 31 1234 5678", "+62 812 3456 7890"],
+      icon: GitBranch,
+      title: "Repositori Proyek",
+      details: [
+        {
+          text: "github.com/daniarpriambodo09/projek_WAD",
+          href: "https://github.com/daniarpriambodo09/projek_WAD",
+        },
+      ],
     },
     {
       icon: MapPin,
-      title: "Alamat",
+      title: "Alamat Kampus",
       details: [
-        "Politeknik Elektronika Negeri Surabaya",
-        "Jl. Raya ITS, Keputih, Sukolilo, Surabaya",
+        { text: "Politeknik Elektronika Negeri Surabaya (PENS)" },
+        { text: "Jl. Raya ITS, Keputih, Sukolilo, Surabaya" },
       ],
     },
     {
       icon: Globe,
-      title: "Website",
-      details: ["www.sidesa.go.id"],
+      title: "Platform Live",
+      details: [
+        {
+          text: "sidesa-jatim.vercel.app",
+          href: "https://sidesa-jatim.vercel.app",
+        },
+      ],
     },
   ]
 
@@ -54,7 +73,7 @@ export default function AboutUs() {
     },
     {
       name: "Daniar Priambodo",
-      role: "Permodelan Machine Learning",
+      role: "Pemodelan Machine Learning",
       email: "daniarpriambodo11@ds.student.pens.ac.id",
     },
     {
@@ -71,17 +90,17 @@ export default function AboutUs() {
         imageAlt="Permukiman pedesaan lereng pegunungan Jawa"
         badge="Profil Platform"
         title="Tentang Kami"
-        subtitle="Dashboard Analitik siDesa — Sistem Informasi Tipologi Desa Berbasis Kecerdasan Artifisial untuk Perencanaan Wilayah Jawa Timur."
+        subtitle="Dashboard Analitik SiDesa — Sistem Informasi Tipologi Desa Berbasis Kecerdasan Artifisial untuk Perencanaan Wilayah Jawa Timur."
         meta={["Sains Data Terapan • PENS", "8.494 Desa Terpetakan"]}
       />
 
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 className="text-base font-semibold text-slate-900">
-          Tentang Dashboard siDesa
+          Tentang Dashboard SiDesa
         </h2>
         <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600">
           <p>
-            Dashboard Analitik siDesa adalah platform analisis data komprehensif yang
+            Dashboard Analitik SiDesa adalah platform analisis data komprehensif yang
             dirancang untuk mendukung pengambilan keputusan pembangunan di tingkat desa.
             Dengan teknologi Artificial Intelligence dan Machine Learning, platform ini
             menyajikan pemetaan mendalam mengenai infrastruktur, ekonomi, kesehatan,
@@ -112,11 +131,26 @@ export default function AboutUs() {
                     <h3 className="text-sm font-semibold text-slate-900">
                       {item.title}
                     </h3>
-                    {item.details.map((detail, idx) => (
-                      <p key={idx} className="text-sm text-slate-600">
-                        {detail}
-                      </p>
-                    ))}
+                    {item.details.map((detail, idx) =>
+                      detail.href ? (
+                        <a
+                          key={idx}
+                          href={detail.href}
+                          target={detail.href.startsWith("http") ? "_blank" : undefined}
+                          rel={detail.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="mt-0.5 flex items-center gap-1 text-sm font-medium text-emerald-700 hover:underline"
+                        >
+                          <span>{detail.text}</span>
+                          {detail.href.startsWith("http") && (
+                            <ExternalLink className="h-3 w-3 shrink-0" />
+                          )}
+                        </a>
+                      ) : (
+                        <p key={idx} className="text-sm text-slate-600">
+                          {detail.text}
+                        </p>
+                      )
+                    )}
                   </div>
                 </div>
               )

@@ -1,4 +1,4 @@
-// siDesa/components/pages/digital.tsx
+// SiDesa/components/pages/digital.tsx
 "use client"
 import { useEffect, useState, useMemo } from "react"
 import {
@@ -656,7 +656,7 @@ export default function DigitalPage() {
               </h1>
               <p className="text-xs sm:text-sm mt-1 font-semibold" style={{ 
                 color: "#0f172a",}}>
-                Data kluster transformasi digital masyarakat per desa
+                Data klaster transformasi digital masyarakat per desa
               </p>
             </div>
             <button
@@ -910,7 +910,7 @@ export default function DigitalPage() {
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
                   color: "#0f172a",}}>
-                  Distribusi Kluster Digital
+                  Distribusi Klaster Digital
                 </h2>
               </div>
               <div className="p-3 sm:p-4">

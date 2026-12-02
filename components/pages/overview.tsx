@@ -1,4 +1,4 @@
-// siDesa/components/pages/overview.tsx
+// SiDesa/components/pages/overview.tsx
 "use client"
 import { useEffect, useMemo, useState } from "react"
 import dynamic from "next/dynamic"
@@ -1159,7 +1159,7 @@ export default function OverviewPage() {
           <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="border-b border-slate-200 bg-slate-50/70 px-5 py-3.5">
               <h2 className="text-sm font-semibold text-slate-900 sm:text-base">
-                Distribusi Kluster Tipologi
+                Distribusi Klaster Tipologi
               </h2>
             </div>
             <div className="p-4">

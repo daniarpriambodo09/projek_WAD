@@ -1,48 +1,76 @@
-// siDesa/app/api/gemini/chat/route.ts
-import { GoogleGenerativeAI } from '@google/generative-ai';
-import { NextResponse } from 'next/server';
+// SiDesa/app/api/gemini/chat/route.ts
+import { GoogleGenerativeAI } from "@google/generative-ai"
+import { NextResponse } from "next/server"
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY!);
-const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-
-// Gunakan variabel global untuk menyimpan history (bukan persisten, hanya per sesi serverless)
-let conversationHistory: any[] = [];
+interface ClientHistoryItem {
+  role: "user" | "model"
+  text: string
+}
 
 export async function POST(req: Request) {
   try {
-    const { prompt, sendHistory = true } = await req.json();
-
-    if (!prompt) {
-      return NextResponse.json({ error: "Prompt is required" }, { status: 400 });
+    const apiKey = process.env.GEMINI_API_KEY
+    if (!apiKey) {
+      return NextResponse.json(
+        {
+          error:
+            "Konfigurasi GEMINI_API_KEY belum tersedia di server. Silakan hubungi administrator.",
+        },
+        { status: 503 }
+      )
     }
 
-    let chat;
-    if (sendHistory && conversationHistory.length > 0) {
-      chat = model.startChat({ history: conversationHistory });
-    } else {
-      chat = model.startChat({ history: [] });
-      conversationHistory = []; // Reset jika tidak kirim history
+    const body = await req.json()
+    const { prompt, history = [] } = body as {
+      prompt?: unknown
+      history?: unknown
     }
 
-    const result = await chat.sendMessage(prompt);
-    const response = await result.response;
-    const text = response.text();
-
-    // Update history
-    conversationHistory.push({ role: 'user', parts: [{ text: prompt }] });
-    conversationHistory.push({ role: 'model', parts: [{ text: text }] });
-
-    // Batasi history agar tidak terlalu panjang
-    if (conversationHistory.length > 20) {
-      conversationHistory = conversationHistory.slice(-20);
+    if (typeof prompt !== "string" || !prompt.trim()) {
+      return NextResponse.json(
+        { error: "Prompt tidak boleh kosong." },
+        { status: 400 }
+      )
     }
 
-    return NextResponse.json({ response: text });
+    if (prompt.length > 16000) {
+      return NextResponse.json(
+        { error: "Prompt terlalu panjang (maksimal 16.000 karakter)." },
+        { status: 400 }
+      )
+    }
+
+    const normalizedHistory = Array.isArray(history)
+      ? history
+          .filter(
+            (item): item is ClientHistoryItem =>
+              Boolean(item) &&
+              typeof item === "object" &&
+              (item.role === "user" || item.role === "model") &&
+              typeof item.text === "string" &&
+              item.text.trim().length > 0
+          )
+          .slice(-12)
+          .map((item) => ({
+            role: item.role,
+            parts: [{ text: item.text.slice(0, 4000) }],
+          }))
+      : []
+
+    const genAI = new GoogleGenerativeAI(apiKey)
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" })
+    const chat = model.startChat({ history: normalizedHistory })
+
+    const result = await chat.sendMessage(prompt)
+    const response = await result.response
+    const text = response.text()
+
+    return NextResponse.json({ response: text })
   } catch (error) {
-    console.error("Error calling Gemini API:", error);
+    console.error("Error calling Gemini API:", error)
     return NextResponse.json(
-      { error: "Internal Server Error calling AI model." },
+      { error: "Terjadi kesalahan saat memanggil model AI." },
       { status: 500 }
-    );
+    )
   }
 }

@@ -1,4 +1,4 @@
-// siDesa/components/pages/pendidikan.tsx
+// SiDesa/components/pages/pendidikan.tsx
 "use client"
 import dynamic from "next/dynamic"
 import { useEffect, useState, useMemo } from "react"
@@ -647,7 +647,7 @@ export default function PendidikanPage() {
               </h1>
               <p className="text-xs sm:text-sm mt-1 font-semibold" style={{ 
                 color: "#0f172a",}}>
-                Data kluster pendidikan masyarakat per desa
+                Data klaster pendidikan masyarakat per desa
               </p>
             </div>
             <button

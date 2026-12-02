@@ -1,4 +1,4 @@
-// siDesa/components/pages/infrastruktur.tsx
+// SiDesa/components/pages/infrastruktur.tsx
 "use client"
 import { useEffect, useMemo, useState } from "react"
 import dynamic from "next/dynamic"
@@ -20,7 +20,7 @@ import {
 import { useChatbotContext } from "@/context/ChatbotContext"
 import { supabase } from "@/lib/supabaseClient";
 
-// Di dalam file siDesa/components/pages/infrastruktur.tsx
+// Di dalam file SiDesa/components/pages/infrastruktur.tsx
 interface VillageData {
   IDDESA: string;
   NAMA_KAB: string;
@@ -100,7 +100,7 @@ interface VillageData {
   permukiman_aman: number;
   pesisir: number;
 
-  // Kluster
+  // Klaster
   cluster: number;
   label_infrastruktur: string;
 }
@@ -402,7 +402,7 @@ export default function Infrastruktur() {
       penerangan_jalan: avg("penerangan_jalan"),
     };
 
-    // --- Distribusi Kluster Infrastruktur ---
+    // --- Distribusi Klaster Infrastruktur ---
     const distribusi_kluster_infrastruktur = activeData.reduce((acc, d) => {
       acc[d.label_infrastruktur] = (acc[d.label_infrastruktur] || 0) + 1;
       return acc;
@@ -1114,7 +1114,7 @@ export default function Infrastruktur() {
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
                   color: "#0f172a",}}>
-                  Distribusi Kluster Infrastruktur
+                  Distribusi Klaster Infrastruktur
                 </h2>
               </div>
               <div className="p-3 sm:p-4">

@@ -11,6 +11,7 @@ import {
 import "leaflet/dist/leaflet.css"
 import type { LatLngTuple, LatLngBoundsExpression } from "leaflet"
 import L from "leaflet"
+import { RotateCcw } from "lucide-react"
 import { useEffect } from "react"
 
 // Fix icon
@@ -77,6 +78,42 @@ function FitBounds({ markers }: { markers: MapMarker[] }) {
   return null
 }
 
+function ResetViewButton({
+  markers,
+  defaultCenter,
+  defaultZoom,
+}: {
+  markers: MapMarker[]
+  defaultCenter: LatLngTuple
+  defaultZoom: number
+}) {
+  const map = useMap()
+
+  const handleReset = () => {
+    if (markers.length > 1) {
+      const bounds = L.latLngBounds(markers.map((m) => m.position))
+      map.fitBounds(bounds, { padding: [50, 50] })
+    } else if (markers.length === 1) {
+      map.setView(markers[0].position, 12)
+    } else {
+      map.setView(defaultCenter, defaultZoom)
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleReset}
+      aria-label="Reset tampilan peta"
+      title="Reset tampilan peta"
+      className="absolute top-3 right-3 z-[998] inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-md backdrop-blur-md transition-colors hover:border-emerald-400 hover:text-emerald-700"
+    >
+      <RotateCcw className="h-3.5 w-3.5" />
+      <span>Reset Peta</span>
+    </button>
+  )
+}
+
 export interface MapMarker {
   name: string
   position: LatLngTuple
@@ -125,7 +162,7 @@ export default function MapComponent({
         minZoom={7}
         maxBounds={bounds}
         maxBoundsViscosity={1.0}
-        zoomControl={false} // 👈 TAMBAHKAN INI
+        zoomControl={true}
         style={{ height: "100%", width: "100%" }}
         className="rounded-lg"
       >
@@ -134,6 +171,11 @@ export default function MapComponent({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
         <FitBounds markers={markers} />
+        <ResetViewButton
+          markers={markers}
+          defaultCenter={center}
+          defaultZoom={zoom}
+        />
         {markers.map((marker, idx) => (
           <Marker
             key={`${marker.name}-${idx}`}
@@ -154,7 +196,7 @@ export default function MapComponent({
           style={{ fontSize: "12px", lineHeight: "1.5" }}
         >
           <div className="mb-2 text-xs font-bold tracking-wider text-slate-500 uppercase">
-            Kluster Tipologi
+            Klaster Tipologi
           </div>
           <div className="space-y-1.5">
             {uniqueClusters

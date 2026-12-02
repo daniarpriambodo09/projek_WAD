@@ -780,7 +780,7 @@ export default function DataMentah() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold text-slate-900 mb-2">Data Mentah</h1>
-          <p className="text-muted-foreground">Data mentah siDesa sebelum diproses</p>
+          <p className="text-muted-foreground">Data mentah SiDesa sebelum diproses</p>
         </div>
         <div className="flex gap-3 flex-wrap justify-end">
             <div className="flex flex-col gap-1">

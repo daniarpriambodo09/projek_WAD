@@ -1,4 +1,4 @@
-// siDesa/components/page/ekonomi.tsx
+// SiDesa/components/page/ekonomi.tsx
 "use client"
 import dynamic from "next/dynamic"
 import { useEffect, useState, useMemo } from "react"
@@ -478,7 +478,7 @@ export default function EkonomiPage() {
       ekonomi_total: avg("skor_ekonomi_total"),
     };
 
-    // --- Distribusi Kluster Ekonomi ---
+    // --- Distribusi Klaster Ekonomi ---
     const distribusi_kluster = activeData.reduce((acc, d) => {
       acc[d.label] = (acc[d.label] || 0) + 1;
       return acc;
@@ -665,7 +665,7 @@ export default function EkonomiPage() {
               </h1>
               <p className="text-xs sm:text-sm mt-1 font-semibold" style={{ 
                 color: "#0f172a",}}>
-                Data kluster ekonomi dan usaha per desa
+                Data klaster ekonomi dan usaha per desa
               </p>
             </div>
             <button
@@ -1190,7 +1190,7 @@ export default function EkonomiPage() {
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
                   color: "#0f172a",}}>
-                  Distribusi Kluster Ekonomi
+                  Distribusi Klaster Ekonomi
                 </h2>
               </div>
               <div className="p-3 sm:p-4">

@@ -1,4 +1,4 @@
-// siDesa/components/pages/kesehatan.tsx
+// SiDesa/components/pages/kesehatan.tsx
 "use client"
 import { useEffect, useState, useMemo, useCallback } from "react"
 import {
@@ -255,7 +255,7 @@ export default function KesehatanPage() {
     return result;
   }, [data, selectedKab, selectedKec]);
 
-  // --- Fungsi Pembantu: Hitung Statistik untuk Satu Kluster ---
+  // --- Fungsi Pembantu: Hitung Statistik untuk Satu Klaster ---
   const getStatsForCluster = useCallback((clusterLabel: string) => {
     // Filter desa berdasarkan cluster label
     const filteredDesa = kecamatanData.filter(d => d.label === clusterLabel);
@@ -264,7 +264,7 @@ export default function KesehatanPage() {
       return null;
     }
 
-    // Hitung rata-rata skor untuk desa dalam kluster ini
+    // Hitung rata-rata skor untuk desa dalam klaster ini
     const avg = (key: keyof HealthData) => {
       const sum = filteredDesa.reduce((total, d) => total + (d[key] as number), 0);
       return Number((sum / filteredDesa.length).toFixed(1));
@@ -327,7 +327,7 @@ export default function KesehatanPage() {
       kesehatan_total: avg("skor_kesehatan_total"),
     };
 
-    // --- Distribusi Kluster Kesehatan ---
+    // --- Distribusi Klaster Kesehatan ---
     const distribusi_kluster = kecamatanData.reduce((acc, d) => {
       acc[d.label] = (acc[d.label] || 0) + 1;
       return acc;
@@ -1005,7 +1005,7 @@ export default function KesehatanPage() {
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
                   color: "#0f172a",}}>
-                  Distribusi Kluster Kesehatan
+                  Distribusi Klaster Kesehatan
                 </h2>
               </div>
               <div className="p-3 sm:p-4">

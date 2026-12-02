@@ -1,4 +1,4 @@
-// siDesa/components/pages/lingkungan.tsx
+// SiDesa/components/pages/lingkungan.tsx
 "use client"
 import { useEffect, useState, useMemo } from "react"
 import {
@@ -625,7 +625,7 @@ export default function LingkunganPage() {
               </h1>
               <p className="text-xs sm:text-sm mt-1 font-semibold" style={{ 
                 color: "#0f172a",}}>
-                Data kluster lingkungan dan keberlanjutan per desa
+                Data klaster lingkungan dan keberlanjutan per desa
               </p>
             </div>
             <button
@@ -1087,7 +1087,7 @@ export default function LingkunganPage() {
           </div>
           {/* Row 3 */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
-            {/* Chart 5: Distribusi Kluster */}
+            {/* Chart 5: Distribusi Klaster */}
             <div 
               className="rounded-xl shadow-xl overflow-hidden transition-colors hover:border-emerald-300"
               style={{
@@ -1106,7 +1106,7 @@ export default function LingkunganPage() {
               >
                 <h2 className="text-sm sm:text-base font-black" style={{ 
                   color: "#0f172a",}}>
-                  Distribusi Kluster Lingkungan
+                  Distribusi Klaster Lingkungan
                 </h2>
               </div>
               <div className="p-3 sm:p-4">

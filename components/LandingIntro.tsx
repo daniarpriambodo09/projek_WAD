@@ -17,7 +17,7 @@ interface LandingIntroProps {
 }
 
 type DimensionGroup = "all" | "fisik" | "sosial" | "ekonomi"
-type ArchetypeId = "mandiri" | "berkembang" | "prioritas"
+type ArchetypeId = "klaster0" | "klaster2" | "klaster1" | "klaster3"
 type PipelineId = "peta" | "clustering" | "csv" | "ai"
 
 interface DimensionShowcaseItem {
@@ -116,48 +116,63 @@ const ARCHETYPES: {
   scores: { dim: string; value: number }[]
 }[] = [
   {
-    id: "mandiri",
-    label: "Mandiri & Terhubung",
-    clusterTag: "Klaster 0 · 49,7% Desa",
+    id: "klaster0",
+    label: "Agraris Berkembang",
+    clusterTag: "Klaster 0 · 65,2% (5.542 desa)",
     summary:
-      "Akses jalan, sinyal seluler, dan kelembagaan BUMDes matang; prioritas fokus ke ekspansi ekonomi digital dan hilirisasi.",
+      "Desa Agraris Berkembang mendominasi Jawa Timur dengan akses dasar sangat tinggi (91,7), namun rata-rata indeks pendidikan (25,9) dan ekonomi (48,8) masih perlu diperkuat.",
     scores: [
-      { dim: "Infrastruktur", value: 89 },
-      { dim: "Ekonomi", value: 84 },
-      { dim: "Kesehatan", value: 86 },
-      { dim: "Pendidikan", value: 82 },
-      { dim: "Lingkungan", value: 78 },
-      { dim: "Digital", value: 91 },
+      { dim: "Infrastruktur", value: 91.7 },
+      { dim: "Ekonomi", value: 48.8 },
+      { dim: "Kesehatan", value: 65.5 },
+      { dim: "Pendidikan", value: 25.9 },
+      { dim: "Lingkungan", value: 60.3 },
+      { dim: "Digital", value: 71.6 },
     ],
   },
   {
-    id: "berkembang",
-    label: "Agrikultur Berkembang",
-    clusterTag: "Klaster 1 · 36,1% Desa",
+    id: "klaster2",
+    label: "Industrial Maju",
+    clusterTag: "Klaster 2 · 17,0% (1.445 desa)",
     summary:
-      "Daya dukung ekologi dan sektor pertanian kuat, namun konektivitas digital dan diversifikasi pasar UMKM masih perlu penguatan.",
+      "Desa Industrial Maju mencatat skor ekonomi tertinggi (51,9) dan infrastruktur kuat (96,1), sehingga fokus kebijakan diarahkan pada ketahanan lingkungan (55,8).",
     scores: [
-      { dim: "Infrastruktur", value: 68 },
-      { dim: "Ekonomi", value: 72 },
-      { dim: "Kesehatan", value: 74 },
-      { dim: "Pendidikan", value: 71 },
-      { dim: "Lingkungan", value: 86 },
-      { dim: "Digital", value: 59 },
+      { dim: "Infrastruktur", value: 96.1 },
+      { dim: "Ekonomi", value: 51.9 },
+      { dim: "Kesehatan", value: 67.2 },
+      { dim: "Pendidikan", value: 29.9 },
+      { dim: "Lingkungan", value: 55.8 },
+      { dim: "Digital", value: 72.1 },
     ],
   },
   {
-    id: "prioritas",
-    label: "Prioritas Intervensi",
-    clusterTag: "Klaster 2 · 14,2% Desa",
+    id: "klaster1",
+    label: "Urban Modern",
+    clusterTag: "Klaster 1 · 9,2% (783 desa)",
     summary:
-      "Kendala topografi pegunungan/pesisir memengaruhi akses faskes, sanitasi, dan jaringan internet—butuh intervensi infrastruktur dasar.",
+      "Desa Urban Modern unggul di infrastruktur (98,8), pendidikan (44,2), dan kesiapan digital (73,6), menjadi simpul pertumbuhan layanan publik sekitar kawasan perkotaan.",
     scores: [
-      { dim: "Infrastruktur", value: 42 },
-      { dim: "Ekonomi", value: 48 },
-      { dim: "Kesehatan", value: 51 },
-      { dim: "Pendidikan", value: 54 },
-      { dim: "Lingkungan", value: 65 },
-      { dim: "Digital", value: 36 },
+      { dim: "Infrastruktur", value: 98.8 },
+      { dim: "Ekonomi", value: 39.0 },
+      { dim: "Kesehatan", value: 67.4 },
+      { dim: "Pendidikan", value: 44.2 },
+      { dim: "Lingkungan", value: 63.3 },
+      { dim: "Digital", value: 73.6 },
+    ],
+  },
+  {
+    id: "klaster3",
+    label: "Tertinggal Prioritas",
+    clusterTag: "Klaster 3 · 8,5% (724 desa)",
+    summary:
+      "Desa Tertinggal Prioritas memerlukan intervensi afirmatif pada layanan kesehatan (50,6), pendidikan (22,4), dan kelembagaan ekonomi lokal (37,5).",
+    scores: [
+      { dim: "Infrastruktur", value: 93.1 },
+      { dim: "Ekonomi", value: 37.5 },
+      { dim: "Kesehatan", value: 50.6 },
+      { dim: "Pendidikan", value: 22.4 },
+      { dim: "Lingkungan", value: 60.9 },
+      { dim: "Digital", value: 71.1 },
     ],
   },
 ]
@@ -177,7 +192,7 @@ const PIPELINE_STEPS: {
     page: "overview",
     title: "Peta Geospasial Interaktif",
     detail:
-      "Sebaran titik koordinat 8.494 desa di 38 kabupaten/kota lengkap dengan inspeksi profil tipologi per lokasi.",
+      "Sebaran titik koordinat 8.494 desa di 31 kabupaten/kota lengkap dengan inspeksi profil tipologi per lokasi.",
     ctaLabel: "Buka Peta Tipologi",
     icon: MapPin,
   },
@@ -271,7 +286,7 @@ function useCountUp(target: number, active: boolean, durationMs = 1100): number 
 
 export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
   const [activeGroup, setActiveGroup] = useState<DimensionGroup>("all")
-  const [activeArchetype, setActiveArchetype] = useState<ArchetypeId>("mandiri")
+  const [activeArchetype, setActiveArchetype] = useState<ArchetypeId>("klaster0")
   const [activePipeline, setActivePipeline] = useState<PipelineId>("peta")
 
   const scrollContainerRef = useRef<HTMLDivElement>(null)
@@ -285,7 +300,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
   const footerReveal = useInViewReveal(scrollContainerRef)
 
   const countDesa = useCountUp(8494, tentangReveal.visible, 1250)
-  const countKab = useCountUp(38, tentangReveal.visible, 950)
+  const countKab = useCountUp(31, tentangReveal.visible, 950)
   const countDim = useCountUp(6, tentangReveal.visible, 800)
 
   const visibleDimensions =
@@ -405,12 +420,12 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/10 p-1.5 backdrop-blur-sm">
               <img
                 src="/logo/LOGO.png"
-                alt="Logo siDesa"
+                alt="Logo SiDesa"
                 className="h-full w-full object-contain"
               />
             </span>
             <span className="text-[15px] font-medium tracking-tight text-[#F8F7F4]">
-              siDesa
+              SiDesa
             </span>
           </button>
 
@@ -554,7 +569,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                   Setiap wilayah pedesaan memiliki tantangan geografis, daya
                   dukung ekonomi, serta akses layanan dasar yang berbeda.{" "}
                   <strong className="font-semibold text-[#141A17]">
-                    siDesa
+                    SiDesa
                   </strong>{" "}
                   menyatukan data survei PODES dan statistik BPS ke dalam satu
                   kanvas analitik yang jernih.
@@ -614,46 +629,57 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                       {countDesa.toLocaleString("id-ID")}
                     </p>
                     <p className="mt-0.5 text-xs text-[#C8D3CC]">
-                      Desa dikelompokkan ke dalam 3 tipologi utama
+                      Desa dikelompokkan ke dalam 4 tipologi utama
                     </p>
                   </div>
 
-                  {/* Animated 3-Segment Cluster Bar */}
+                  {/* Animated 4-Segment Real Cluster Bar */}
                   <div className="mt-6">
                     <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
                         style={{
-                          width: tentangReveal.visible ? "49.7%" : "0%",
+                          width: tentangReveal.visible ? "65.2%" : "0%",
                         }}
                         className="h-full bg-[#34D399] transition-[width] duration-1000 ease-out"
                       />
                       <div
                         style={{
-                          width: tentangReveal.visible ? "36.1%" : "0%",
-                          transitionDelay: "150ms",
+                          width: tentangReveal.visible ? "17.0%" : "0%",
+                          transitionDelay: "120ms",
                         }}
                         className="h-full bg-[#D99B52] transition-[width] duration-1000 ease-out"
                       />
                       <div
                         style={{
-                          width: tentangReveal.visible ? "14.2%" : "0%",
-                          transitionDelay: "300ms",
+                          width: tentangReveal.visible ? "9.2%" : "0%",
+                          transitionDelay: "240ms",
                         }}
-                        className="h-full bg-[#94A3B8] transition-[width] duration-1000 ease-out"
+                        className="h-full bg-[#60A5FA] transition-[width] duration-1000 ease-out"
+                      />
+                      <div
+                        style={{
+                          width: tentangReveal.visible ? "8.5%" : "0%",
+                          transitionDelay: "360ms",
+                        }}
+                        className="h-full bg-[#FB7185] transition-[width] duration-1000 ease-out"
                       />
                     </div>
-                    <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[11px] text-[#C8D3CC]">
+                    <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1 font-mono text-[11px] text-[#C8D3CC]">
                       <span className="inline-flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-[#34D399]" />
-                        K0 · 49,7%
+                        K0 · 65,2%
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-[#D99B52]" />
-                        K1 · 36,1%
+                        K2 · 17,0%
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-[#94A3B8]" />
-                        K2 · 14,2%
+                        <span className="h-2 w-2 rounded-full bg-[#60A5FA]" />
+                        K1 · 9,2%
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-[#FB7185]" />
+                        K3 · 8,5%
                       </span>
                     </div>
                   </div>
@@ -1035,7 +1061,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                   <div className="rounded-xl border border-white/10 bg-[#0E1511] p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-mono text-[10px] tracking-[0.12em] text-[#C8D3CC] uppercase">
-                        PROYEKSI PCA · K-MEANS (K = 3)
+                        PROYEKSI PCA · K-MEANS (K = 4)
                       </p>
                       <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] text-[#F4F1EA]">
                         8.494 titik terpetakan
@@ -1244,7 +1270,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
             </h2>
             <p className="mx-auto mt-4 max-w-[46ch] text-sm leading-relaxed text-[#F4F1EA]/90 sm:text-base">
               Filter kabupaten hingga tingkat kecamatan, inspeksi skor antar
-              klaster, dan ajukan pertanyaan langsung kepada Asisten AI siDesa.
+              klaster, dan ajukan pertanyaan langsung kepada Asisten AI SiDesa.
             </p>
             <div className="mt-9 flex justify-center">
               <button
@@ -1252,7 +1278,7 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                 onClick={() => onEnterDashboard("overview")}
                 className="group inline-flex items-center gap-2 rounded-full bg-[#F4F1EA] px-7 py-3.5 text-sm font-semibold text-[#141A17] transition-all duration-200 hover:-translate-y-0.5 hover:bg-white"
               >
-                <span>Buka Dashboard siDesa</span>
+                <span>Buka Dashboard SiDesa</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </div>
@@ -1266,11 +1292,11 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
                 <span className="flex h-7 w-7 items-center justify-center rounded-md border border-white/15 bg-white/10 p-1">
                   <img
                     src="/logo/LOGO.png"
-                    alt="Logo siDesa"
+                    alt="Logo SiDesa"
                     className="h-full w-full object-contain"
                   />
                 </span>
-                <span className="text-sm font-medium text-white">siDesa</span>
+                <span className="text-sm font-medium text-white">SiDesa</span>
               </div>
               <p className="mt-3 max-w-[36ch] text-sm leading-relaxed text-[#C8D3CC]">
                 Sistem Informasi Tipologi Desa Jawa Timur — D4 Sains Data
@@ -1352,12 +1378,12 @@ export default function LandingIntro({ onEnterDashboard }: LandingIntroProps) {
             className="pointer-events-none mx-auto mt-14 max-w-[1320px] px-6 select-none sm:px-10"
           >
             <p className="text-[clamp(4.5rem,18vw,13.5rem)] leading-[0.82] font-semibold tracking-[-0.055em] text-white/[0.04]">
-              siDesa
+              SiDesa
             </p>
           </div>
 
           <div className="mx-auto mt-6 flex max-w-[1320px] flex-col justify-between gap-2 border-t border-white/10 px-6 pt-6 text-xs text-[#C8D3CC] sm:flex-row sm:items-center sm:px-10">
-            <p>&copy; 2026 siDesa Jawa Timur Analytics.</p>
+            <p>&copy; 2026 SiDesa Jawa Timur Analytics.</p>
             <p className="font-mono text-[11px] tracking-[0.08em] uppercase">
               PODES &amp; BPS · JAWA TIMUR
             </p>

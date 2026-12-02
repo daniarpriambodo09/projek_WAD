@@ -99,14 +99,14 @@ export default function Sidebar({
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-200/80 bg-emerald-50 p-1.5">
               <img
                 src="/logo/LOGO.png"
-                alt="Logo siDesa"
+                alt="Logo SiDesa"
                 className="h-full w-full object-contain"
               />
             </div>
             {isOpen && (
               <div className="min-w-0">
                 <p className="text-sm font-bold tracking-tight text-slate-900">
-                  siDesa
+                  SiDesa
                 </p>
                 <p className="truncate text-[11px] font-medium text-slate-600">
                   Jawa Timur Analytics
@@ -258,7 +258,7 @@ export default function Sidebar({
             <div className="flex justify-center">
               <img
                 src="/logo/siDesa2.png"
-                alt="siDesa"
+                alt="SiDesa"
                 className="h-8 w-8 object-contain"
               />
             </div>
